@@ -56,6 +56,13 @@ const en = {
   },
   gender: { men: "Men", women: "Women", kids: "Kids", unisex: "Unisex" },
   availability: { available: "In stock", unavailable: "Unavailable", unknown: "Availability unknown" },
+  sponsored: "Sponsored",
+  discount: {
+    title: "Wardrobe code",
+    hint: "Use it at checkout on the brand's store.",
+    copy: "Copy code",
+    copied: "Copied",
+  },
   lastSeenAvailability: { available: "Was in stock when last checked", unavailable: "Was unavailable when last checked", unknown: "Availability unknown" },
   sort: { featured: "Recommended", relevance: "Relevance", newest: "Newest", price_asc: "Price: low to high", price_desc: "Price: high to low" },
   price: {
@@ -161,6 +168,13 @@ const ar: Dictionary = {
   },
   gender: { men: "رجالي", women: "حريمي", kids: "أطفال", unisex: "للجنسين" },
   availability: { available: "متوفر", unavailable: "غير متوفر", unknown: "التوفر غير معروف" },
+  sponsored: "مُموّل",
+  discount: {
+    title: "كود خصم من دولاب",
+    hint: "استخدمه وإنت بتدفع في متجر البراند.",
+    copy: "انسخ الكود",
+    copied: "اتنسخ",
+  },
   lastSeenAvailability: { available: "كان متوفر عند آخر تحقق", unavailable: "كان غير متوفر عند آخر تحقق", unknown: "التوفر غير معروف" },
   sort: { featured: "المقترح", relevance: "الأكثر صلة", newest: "الأحدث", price_asc: "السعر: من الأقل", price_desc: "السعر: من الأعلى" },
   price: {

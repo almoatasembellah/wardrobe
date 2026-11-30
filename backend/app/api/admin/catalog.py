@@ -123,9 +123,23 @@ def update_brand(
     if brand is None:
         raise HTTPException(404, "Brand not found")
     data = body.model_dump(exclude_unset=True)
-    for key in ("order_email", "order_webhook_url", "order_whatsapp"):
+    for key in (
+        "order_email",
+        "order_webhook_url",
+        "order_whatsapp",
+        "discount_code",
+        "discount_note",
+        "discount_note_ar",
+    ):
         if key in data and not (data[key] or "").strip():
-            data[key] = None  # an emptied field clears the channel
+            data[key] = None  # an emptied field clears it
+    if "discount_code" in data and data["discount_code"]:
+        data["discount_code"] = data["discount_code"].strip().upper()
+    sponsorship_changed = (
+        data.get("sponsored_until", brand.sponsored_until) != brand.sponsored_until
+    )
+    if sponsorship_changed and user.role != "admin":  # paid placement is a commercial decision
+        raise HTTPException(403, "Only admins can change a brand's sponsorship")
     if data.get("order_webhook_url") and not brand.order_webhook_secret:
         brand.order_webhook_secret = new_webhook_secret()  # brand verifies our requests with it
     changes = apply_changes(brand, data)

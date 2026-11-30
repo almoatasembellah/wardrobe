@@ -11,7 +11,7 @@ import { SnapRow } from "@/components/site/SnapRow";
 import { ArrowRight, ArrowUpRight, Globe, LogoMark } from "@/components/site/Marks";
 import { api, imgSrc, type Category, type ProductCard } from "@/lib/api";
 import { localized } from "@/lib/format";
-import { type Locale } from "@/lib/i18n";
+import { t, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/siteCopy";
 
 /** Search suggestions from real products: the shortest distinct names among the newest items. */
@@ -261,6 +261,11 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                       <div className="flex items-start justify-between text-xs uppercase tracking-[0.025em] text-white/65">
                         <span>
                           {b.country_of_origin === "EG" ? c.featured.egypt : b.country_of_origin ?? c.featured.eyebrow} — {c.featured.products(b.active_product_count)}
+                          {layout?.sponsored_brands?.includes(b.slug) && (
+                            <span className="ms-2 rounded-full border border-white/30 px-2 py-0.5 normal-case tracking-normal text-white/80">
+                              {t(locale).sponsored}
+                            </span>
+                          )}
                         </span>
                         <span className="hs-badge grid size-11 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/15">
                           <ArrowUpRight className="rtl:-scale-x-100" />

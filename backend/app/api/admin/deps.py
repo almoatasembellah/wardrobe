@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import unicodedata
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -49,7 +49,7 @@ admin = require_role("admin")
 
 
 def _jsonable(value: Any) -> Any:
-    if isinstance(value, uuid.UUID | Decimal | datetime):
+    if isinstance(value, uuid.UUID | Decimal | datetime | date):
         return str(value)
     return value
 

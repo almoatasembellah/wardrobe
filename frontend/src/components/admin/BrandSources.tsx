@@ -296,7 +296,7 @@ function CsvUpload({
             }
           }}
         >
-          <Input name="file" type="file" accept=".csv,text/csv" required className="max-w-xs" />
+          <Input name="file" type="file" accept=".csv,text/csv" required aria-label="Products CSV file" className="max-w-xs" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="publish" value="true" /> Publish immediately
           </label>

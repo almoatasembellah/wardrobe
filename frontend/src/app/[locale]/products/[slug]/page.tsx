@@ -6,6 +6,7 @@ import { Gallery } from "@/components/Gallery";
 import { PriceTag } from "@/components/PriceTag";
 import { ProductGrid } from "@/components/ProductCard";
 import { BuyBox } from "@/components/site/BuyBox";
+import { DiscountCode } from "@/components/site/DiscountCode";
 import { api, outboundUrl } from "@/lib/api";
 import { localized } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
@@ -80,6 +81,11 @@ export default async function ProductPage({ params }: Props) {
               storeLabel={d.product.viewAtStore}
               leavingNote={d.product.leavingNote}
             />
+            {p.discount && (
+              <div className="mt-4">
+                <DiscountCode discount={p.discount} locale={locale} />
+              </div>
+            )}
           </div>
 
           <dl style={{ "--i": 4 } as React.CSSProperties} className="divide-y divide-line border-y border-line text-sm">

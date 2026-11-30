@@ -84,8 +84,13 @@ export function ProductCard({ product, locale, eager = false, morph = true }: { 
         </div>
       </div>
       <div className="mt-3 space-y-1 px-0.5">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-          {localized(locale, product.brand.name, product.brand.name_ar)}
+        <p className="flex min-w-0 items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+          <span className="truncate">{localized(locale, product.brand.name, product.brand.name_ar)}</span>
+          {product.sponsored && (
+            <span className="shrink-0 rounded-full border border-line px-2 py-0.5 normal-case tracking-normal text-ink-soft">
+              {d.sponsored}
+            </span>
+          )}
         </p>
         <h3 className="line-clamp-2 text-[15px] leading-snug text-ink">{product.name}</h3>
         <PriceTag price={product.price} locale={locale} />

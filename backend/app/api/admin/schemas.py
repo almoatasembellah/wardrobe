@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 
@@ -88,6 +88,10 @@ class BrandOut(ORM):
     order_webhook_url: str | None = None
     order_webhook_secret: str | None = None
     order_whatsapp: str | None = None
+    sponsored_until: date | None = None
+    discount_code: str | None = None
+    discount_note: str | None = None
+    discount_note_ar: str | None = None
 
 
 class BrandIn(BaseModel):
@@ -117,6 +121,10 @@ class BrandPatch(BaseModel):
     logo_url: str | None = Field(None, pattern=r"^https?://")
     status: BrandStatus | None = None
     verification_method: str | None = Field(None, max_length=100)
+    sponsored_until: date | None = None
+    discount_code: str | None = Field(None, pattern=r"^\s*([A-Za-z0-9_-]{2,40})?\s*$")
+    discount_note: str | None = Field(None, max_length=160)
+    discount_note_ar: str | None = Field(None, max_length=160)
 
 
 # ---------- products ----------

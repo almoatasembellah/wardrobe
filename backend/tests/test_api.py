@@ -153,7 +153,8 @@ def test_outbound_click_recorded_and_redirects(client: TestClient) -> None:
         follow_redirects=False,
     )
     assert r.status_code == 302
-    assert r.headers["location"] == tee["store_url"]
+    # The store link, tagged so the brand sees Wardrobe in its own analytics.
+    assert r.headers["location"].startswith(tee["store_url"] + "?utm_source=wardrobe")
     with SessionLocal() as db:
         click = db.scalars(select(OutboundClick).order_by(OutboundClick.clicked_at.desc())).first()
         assert db.scalar(select(func.count(OutboundClick.id))) == before + 1

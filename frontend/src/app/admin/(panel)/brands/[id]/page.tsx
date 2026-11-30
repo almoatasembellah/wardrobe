@@ -7,6 +7,7 @@ import { use, useState } from "react";
 import { BrandForm } from "@/components/admin/BrandForm";
 import { BrandLogo } from "@/components/admin/BrandLogo";
 import { BrandOrders } from "@/components/admin/BrandOrders";
+import { BrandPartnership } from "@/components/admin/BrandPartnership";
 import { SizeCharts } from "@/components/admin/SizeCharts";
 import { BrandSources } from "@/components/admin/BrandSources";
 import { canEdit, useCurrentUser } from "@/components/admin/Shell";
@@ -135,7 +136,10 @@ export default function BrandEditor({ params }: { params: Promise<{ id: string }
         <BrandLogo brand={brand} canEdit={canEdit(user)} onChanged={(logo_url) => setData({ ...brand, logo_url })} />
       )}
       {!brand.deleted_at && (
-        <BrandOrders brand={brand} onSaved={setData} canEdit={canEdit(user)} isAdmin={user?.role === "admin"} />
+        <>
+          <BrandPartnership brand={brand} onSaved={setData} canEdit={canEdit(user)} isAdmin={user?.role === "admin"} />
+          <BrandOrders brand={brand} onSaved={setData} canEdit={canEdit(user)} isAdmin={user?.role === "admin"} />
+        </>
       )}
       {!brand.deleted_at && (
         <SizeCharts brandId={brand.id} canEdit={canEdit(user)} />

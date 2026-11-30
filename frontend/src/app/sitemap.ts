@@ -24,6 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/search/image", 0.7),
     entry("/outfit", 0.6),
     entry("/fit-id", 0.5),
+    entry("/for-brands", 0.6),
+    entry("/privacy", 0.3),
+    entry("/terms", 0.3),
   ];
 
   const [categories, brands] = await Promise.all([api.categories(), api.brands({ page_size: "100" })]);

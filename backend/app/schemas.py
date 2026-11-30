@@ -86,6 +86,12 @@ class PriceOut(BaseModel):
     last_checked_at: datetime | None
 
 
+class DiscountOut(BaseModel):
+    code: str
+    note: str | None
+    note_ar: str | None
+
+
 class ProductCard(BaseModel):
     id: uuid.UUID
     slug: str
@@ -98,6 +104,8 @@ class ProductCard(BaseModel):
     availability: Availability
     colors: list[ColorOut]
     sizes: list[str]
+    # Paid placement shown in a curated spot (see services/sponsorship.py).
+    sponsored: bool = False
 
 
 class VariantOut(BaseModel):
@@ -130,6 +138,7 @@ class ProductDetail(ProductCard):
     similar: list[ProductCard]
     alternatives: list[ProductCard]  # same category, other brands
     orderable: bool = False  # can be bought on Wardrobe (checkout on, brand accepts orders)
+    discount: DiscountOut | None = None  # partner code to use at the brand's store
 
 
 class Known(BaseModel, Generic[T]):

@@ -19,6 +19,55 @@
 
 ---
 
+## 2026-11-30 · Gate 2: monetization tools (sponsored label, discount code, UTM, brand report, legal pages)
+
+### 1. Scope
+- New public data (a `sponsored` flag on cards, a `discount` on the product page);
+- an outbound redirect change (UTM tags);
+- a new admin report endpoint and CSV;
+- an admin brand form card;
+- three public pages, including a form.
+
+Doors touched: 4 (record access, through the report), 5 (admin routes), 6 (the form's abuse limits).
+
+### 2. Findings
+
+| ID | Severity | Evidence | Status |
+|---|---|---|---|
+| G2M-01 | Medium | Saving a sponsorship date failed in the audit log: a `date` value isn't JSON (caught by a new test). | **Fixed:** `_jsonable` handles `date`. |
+| G2M-02 | Medium | The first report draft had a "Visitors" figure. The site sends no visitor id with store links, so it would always read 0 and mislead brands. | **Fixed:** removed. The report shows only measured numbers. |
+| G2M-03 | Low | The discount box squeezed its text into a narrow column at 390 px. The copy button was 39 px at 768 (`min-h-11` scales with the root font). | **Fixed:** the text gets its own line; the button is a fixed 44 px. Measured at 360/390/768/1024/1440. |
+| G2M-04 | Low (pre-existing) | Admin sidebar group titles at `white/35` failed contrast (3.19:1). Two CSV file inputs had no label. | **Fixed:** `white/60`, plus `aria-label`s. |
+| G2M-05 | Low (pre-existing, Untested fix) | The header's Arabic word "دولاب" fails contrast for the first ~300 ms while it fades in (English pages, 390 px). Clean after the animation. | Open: cosmetic |
+
+### 3. Controls (Verified by tests)
+- **Sponsored label:** shown only when the brand's `sponsored_until` is today or later (Cairo time) **and** the card is in a curated spot (featured lists, staff pins). The same brand's organic listings carry no label (test `test_home_labels_only_curated_sponsored_products`).
+- **Who can sponsor:** only admins can change a sponsorship (403 for editors). Every change is in the audit log.
+- **UTM:** added once. A link that already carries `utm_source` is kept unchanged. The destination still comes only from the database, so there is no open redirect.
+- **Report:** staff only (401 signed out). The month is validated (422 for `2025-13`). Cairo month edges were tested with fixed dates (00:10 on the 1st, 23:50 on the 31st, 00:05 the next month).
+- **For-brands form:** reuses `/api/v1/contact` with its existing limits (5 per hour per IP, honeypot). The send button is never silently disabled; missing fields are marked and the first one is focused.
+- **Privacy text** matches the code: photo uploads not stored; click records without name or IP; Fit ID and cart kept on the device; order data shared with the brand; Paymob handles cards; no tracking cookies.
+
+### 4. Verification
+
+| Check | Result |
+|---|---|
+| `pytest -q` | **263 passed** (7 new in `test_partnership.py`) |
+| `ruff`, `tsc`, `eslint`, `next typegen` | clean |
+| axe (wcag2a/aa), after animations | 0 violations on: `/ar` and `/en/for-brands`, `/ar/privacy`, `/en/terms` at 390 and 1440; the product page with the code; admin Brand reports, the brand page and Audit |
+| Horizontal overflow | none (same pages, plus the product page at 360/768/1024) |
+| Live data | home: 1 of 4 featured products labelled (the sponsored brand only); report for MAVIN: 4 store visits in Nov 2026; CSV opens with a BOM |
+| End to end | the For-brands form sent a request that arrived in Requests as `brand_listing` with the store and phone |
+| Clean-up | brand settings restored, temporary admin and test request deleted |
+| Screenshots | `docs/quality/partnership-*.png` (local only) |
+
+### 5. Remaining
+- Legal pages are a plain-language draft. Have them reviewed before launch.
+- Prices for paid placement are the owner's decision; the pages show none.
+- Visitor analytics (Umami) once a server exists.
+
+---
+
 ## 2026-11-30 · Gate 3 re-check before the public GitHub push
 
 ### 1. Scope

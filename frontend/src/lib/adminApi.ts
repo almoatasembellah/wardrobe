@@ -118,6 +118,10 @@ export interface Brand {
   order_webhook_url?: string | null;
   order_webhook_secret?: string | null;
   order_whatsapp?: string | null;
+  sponsored_until?: string | null;
+  discount_code?: string | null;
+  discount_note?: string | null;
+  discount_note_ar?: string | null;
 }
 
 export interface ProductRow {

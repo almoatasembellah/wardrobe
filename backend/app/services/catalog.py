@@ -307,7 +307,12 @@ def list_products(
     stmt = apply_sort(base, sort, f.keywords, pinned).options(*CARD_LOAD)
     stmt = stmt.offset((page - 1) * page_size).limit(page_size)
     products = db.scalars(stmt).unique().all()
-    return [to_card(p) for p in products], total or 0
+    cards = [to_card(p) for p in products]
+    if pinned:  # staff-pinned positions of a sponsoring brand are paid placements
+        from app.services import sponsorship
+
+        sponsorship.label(cards, pinned, sponsorship.sponsor_ids(db))
+    return cards, total or 0
 
 
 def attribute_rows(product: Product) -> list[tuple[ProductAttributeValue, bool]]:

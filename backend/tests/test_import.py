@@ -437,7 +437,9 @@ def test_create_product_manually_with_store_link(source) -> None:
     public = TestClient(app).get(f"/api/v1/products/{p['slug']}").json()
     assert public["price"]["status"] == "current" and public["price"]["discount_percent"] == 21
     out = TestClient(app).get(f"/api/v1/out/{p['id']}", follow_redirects=False)
-    assert out.headers["location"] == "https://fake-store.example.com/products/hoodie"
+    assert out.headers["location"].startswith(
+        "https://fake-store.example.com/products/hoodie?utm_source=wardrobe"
+    )
     # add another variant later
     r = client.post(
         f"/api/v1/admin/products/{p['id']}/variants",

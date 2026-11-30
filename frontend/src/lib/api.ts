@@ -66,6 +66,8 @@ export interface ProductCard {
   availability: Availability;
   colors: Color[];
   sizes: string[];
+  /** Paid placement in a curated spot: shown with a "Sponsored" label. */
+  sponsored?: boolean;
 }
 
 export interface ProductDetail extends ProductCard {
@@ -83,6 +85,8 @@ export interface ProductDetail extends ProductCard {
   }[];
   store_url: string | null;
   orderable?: boolean;
+  /** Partner code to use at the brand's own store. */
+  discount?: { code: string; note: string | null; note_ar: string | null } | null;
   variants: { id: string | null; sku: string | null; size: string | null; raw_color: string | null; availability: Availability; price: Price | null }[];
   similar: ProductCard[];
   alternatives: ProductCard[];
@@ -189,6 +193,8 @@ export interface HomeLayout {
   on_sale: ProductCard[];
   on_sale_total: number;
   featured_brands: string[];
+  /** Featured brands whose placement is paid for (labelled "Sponsored"). */
+  sponsored_brands?: string[];
 }
 
 export const api = {

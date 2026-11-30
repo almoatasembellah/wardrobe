@@ -11,7 +11,7 @@ export const useCurrentUser = () => useContext(UserContext);
 export const canEdit = (u: AdminUser | null) => u?.role === "admin" || u?.role === "editor";
 
 type IconName =
-  | "home" | "box" | "tag" | "grid" | "cart" | "card" | "mail" | "camera" | "check" | "sync" | "users" | "list" | "menu" | "x" | "out" | "ext" | "layout" | "sort";
+  | "home" | "box" | "tag" | "grid" | "cart" | "card" | "mail" | "camera" | "check" | "sync" | "users" | "list" | "menu" | "x" | "out" | "ext" | "layout" | "sort" | "chart";
 
 const PATHS: Record<IconName, string> = {
   home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
@@ -31,6 +31,7 @@ const PATHS: Record<IconName, string> = {
   out: "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3",
   sort: "M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4",
   layout: "M4 4h16v5H4zM4 13h7v7H4zM15 13h5v7h-5z",
+  chart: "M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-8",
   ext: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
 };
 
@@ -53,6 +54,7 @@ const GROUPS: { title: string; items: { href: string; label: string; icon: IconN
       { href: "/admin/product-order", label: "Product order", icon: "sort" },
       { href: "/admin/prices", label: "Prices & stock", icon: "sync" },
       { href: "/admin/brands", label: "Brands", icon: "tag" },
+      { href: "/admin/reports", label: "Brand reports", icon: "chart" },
       { href: "/admin/categories", label: "Categories", icon: "grid" },
     ],
   },
@@ -83,7 +85,7 @@ function Nav({ user, active, onPick }: { user: AdminUser; active: (href: string)
         if (!items.length) return null;
         return (
           <div key={g.title}>
-            <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white/35">{g.title}</p>
+            <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">{g.title}</p>
             <ul className="space-y-0.5">
               {items.map((n) => {
                 const on = active(n.href);

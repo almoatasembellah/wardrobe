@@ -130,6 +130,13 @@ def featured_brand_slugs(db: Session, ids: list[str]) -> list[str]:
     return [by_id[i] for i in picked if i in by_id]
 
 
+def sponsored_brand_slugs(db: Session, slugs: list[str], sponsors: set) -> list[str]:
+    """Featured brands whose placement is paid for: the site labels their cards."""
+    if not slugs or not sponsors:
+        return []
+    return list(db.scalars(select(Brand.slug).where(Brand.slug.in_(slugs), Brand.id.in_(sponsors))))
+
+
 def new_arrivals(db: Session, limit: int = 12) -> list:
     """Staff-pinned products first (Admin > Product order > New arrivals), then the newest."""
     from app.services import product_order

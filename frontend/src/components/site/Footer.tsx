@@ -59,6 +59,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   <span className="hs-nudge">{c.nav.contact}</span>
                 </RequestButton>
               </li>
+              <li><FLink href={`/${locale}/for-brands`}>{c.footer.forBrands}</FLink></li>
               <li>
                 <RequestButton topic="correction" className="hs-root inline-flex">
                   <span className="hs-nudge">{c.footer.corrections}</span>
@@ -89,8 +90,8 @@ export function Footer({ locale }: { locale: Locale }) {
             </a>
           </p>
           <p className="flex gap-6">
-            <span>{d.footer.privacy}</span>
-            <span>{d.footer.terms}</span>
+            <Link href={`/${locale}/privacy`} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline">{d.footer.privacy}</Link>
+            <Link href={`/${locale}/terms`} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline">{d.footer.terms}</Link>
           </p>
         </div>
       </div>

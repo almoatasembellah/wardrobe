@@ -9,6 +9,7 @@ from app.schemas import (
     AttributeOut,
     CategoryOut,
     ColorOut,
+    DiscountOut,
     Page,
     ProductCard,
     ProductDetail,
@@ -107,6 +108,13 @@ def product_detail(slug: str, db: Session = Depends(get_db)) -> ProductDetail:
     return ProductDetail(
         **card.model_dump(),
         orderable=orders.orderable(db, product),
+        discount=DiscountOut(
+            code=product.brand.discount_code,
+            note=product.brand.discount_note,
+            note_ar=product.brand.discount_note_ar,
+        )
+        if product.brand.discount_code
+        else None,
         description=product.description,
         gender=product.gender,
         category=CategoryOut.model_validate(product.category) if product.category else None,

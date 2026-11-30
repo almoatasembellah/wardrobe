@@ -1,4 +1,6 @@
+import re
 import uuid
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
@@ -14,6 +16,23 @@ router = APIRouter(prefix="/out", tags=["analytics"])
 
 CLICK_LIMIT = RateLimiter(limit=60, window=60)
 _UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content")
+
+
+def with_utm(url: str, source_page: str | None) -> str:
+    """Tag the store link so the brand sees Wardrobe in its own analytics (Shopify, GA...).
+    A link that already carries utm_source is left exactly as the store gave it."""
+    parts = urlsplit(url)
+    query = parse_qsl(parts.query, keep_blank_values=True)
+    if any(k == "utm_source" for k, _ in query):
+        return url
+    content = re.sub(r"[^a-z0-9_-]+", "-", (source_page or "product").lower()).strip("-")[:60]
+    query += [
+        ("utm_source", "wardrobe"),
+        ("utm_medium", "referral"),
+        ("utm_campaign", "wardrobe"),
+        ("utm_content", content or "product"),
+    ]
+    return urlunsplit(parts._replace(query=urlencode(query)))
 
 
 @router.get("/{product_id}", status_code=302, response_class=RedirectResponse)
@@ -41,9 +60,10 @@ def go_to_store(
     if source is None:
         raise HTTPException(404, "No store link for this product")
 
+    destination = with_utm(source.product_url, source_page)
     if not CLICK_LIMIT.allow(client_ip(request)):
         # Still send the shopper on, but don't let one client inflate the click statistics.
-        return RedirectResponse(source.product_url, status_code=302)
+        return RedirectResponse(destination, status_code=302)
     campaign = {k: request.query_params[k] for k in _UTM_KEYS if k in request.query_params}
     db.add(
         OutboundClick(
@@ -53,9 +73,9 @@ def go_to_store(
             anonymous_session_id=sid,
             source_page=source_page,
             referrer_page=request.headers.get("referer"),
-            destination_url=source.product_url,
+            destination_url=destination,
             campaign=campaign or None,
         )
     )
     db.commit()
-    return RedirectResponse(source.product_url, status_code=302)
+    return RedirectResponse(destination, status_code=302)

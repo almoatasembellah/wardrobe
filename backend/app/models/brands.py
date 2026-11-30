@@ -1,10 +1,11 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     CHAR,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     Index,
@@ -51,6 +52,12 @@ class Brand(UUIDPk, Timestamps, Base):
     order_webhook_url: Mapped[str | None] = mapped_column(Text)
     order_webhook_secret: Mapped[str | None] = mapped_column(String(64))
     order_whatsapp: Mapped[str | None] = mapped_column(String(30))
+    # Partnership: curated placements are labelled "Sponsored" through this day (Cairo time),
+    # and a code shoppers can use at the brand's store.
+    sponsored_until: Mapped[date | None] = mapped_column(Date)
+    discount_code: Mapped[str | None] = mapped_column(String(40))
+    discount_note: Mapped[str | None] = mapped_column(String(160))
+    discount_note_ar: Mapped[str | None] = mapped_column(String(160))
 
     sources: Mapped[list["BrandSource"]] = relationship(back_populates="brand")
 

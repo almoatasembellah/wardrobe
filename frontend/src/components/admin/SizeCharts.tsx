@@ -252,7 +252,7 @@ export function SizeCharts({ brandId, canEdit }: { brandId: string; canEdit: boo
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-bg p-3 text-sm">
           <span className="font-medium">Upload a CSV:</span>
           <Select value={csvCategory} onChange={(e) => setCsvCategory(e.target.value)} options={[["", "All products"], ...(categories ?? []).map((c) => [c.id, c.name_en] as [string, string])]} className="!w-48" aria-label="Category for CSV" />
-          <input type="file" accept=".csv,text/csv" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} className="text-sm" />
+          <input type="file" accept=".csv,text/csv" aria-label="Size chart CSV file" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} className="text-sm" />
           <a href="/api/v1/admin/size-charts/template.csv" className="underline">Download template</a>
           {msg && <span className="text-ink-muted">{msg}</span>}
         </div>

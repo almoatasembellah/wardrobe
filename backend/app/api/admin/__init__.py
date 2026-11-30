@@ -11,6 +11,7 @@ from app.api.admin import (
     ops,
     orders,
     product_create,
+    reports,
     requests,
     sources,
     updates,
@@ -29,3 +30,4 @@ router.include_router(fit.router)
 router.include_router(brand_logo.router)
 router.include_router(home.router)
 router.include_router(home.order_router)
+router.include_router(reports.router)
