@@ -1,0 +1,42 @@
+services:
+  postgres:
+    # PostgreSQL 16 + pgvector, for image-embedding similarity search.
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: dolaba
+      # Local development only. On the server use deploy/postgres/create_roles.sql.
+      POSTGRES_PASSWORD: ${DOLABA_POSTGRES_PASSWORD:-dolaba}
+      POSTGRES_DB: dolaba
+    ports:
+      # 127.0.0.1 only: the database is never reachable from the Wi-Fi or the internet.
+      - "127.0.0.1:5432:5432"
+      - "[::1]:5432:5432"   # "localhost" on Windows tries IPv6 first; without this it stalls
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dolaba -d dolaba"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+      - "[::1]:6379:6379"
+
+  # Search engine — adopted when benchmarks justify it (spec §6.1 / Phase 4).
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    profiles: ["search"]
+    environment:
+      MEILI_MASTER_KEY: ${DOLABA_MEILI_MASTER_KEY:-change-me-dev-only}
+      MEILI_ENV: development
+    ports:
+      - "127.0.0.1:7700:7700"
+    volumes:
+      - meilidata:/meili_data
+
+volumes:
+  pgdata:
+  meilidata:

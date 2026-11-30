@@ -1,0 +1,40 @@
+[
+  {"slug": "clothing", "en": "Clothing", "ar": "ملابس", "children": [
+    {"slug": "t-shirts", "en": "T-shirts", "ar": "تيشيرتات"},
+    {"slug": "shirts", "en": "Shirts", "ar": "قمصان"},
+    {"slug": "trousers", "en": "Trousers", "ar": "بناطيل"},
+    {"slug": "jeans", "en": "Jeans", "ar": "جينز"},
+    {"slug": "dresses", "en": "Dresses", "ar": "فساتين"},
+    {"slug": "jackets", "en": "Jackets", "ar": "جواكت"},
+    {"slug": "hoodies", "en": "Hoodies", "ar": "هوديز"},
+    {"slug": "sportswear", "en": "Sportswear", "ar": "ملابس رياضية"},
+    {"slug": "top", "en": "Top", "ar": "توب"},
+    {"slug": "suit", "en": "Suit", "ar": "بدل"},
+    {"slug": "sweater", "en": "Sweater", "ar": "سويتر"},
+    {"slug": "socks", "en": "Socks", "ar": "شرابات"},
+    {"slug": "shorts", "en": "Shorts", "ar": "شورتات"},
+    {"slug": "skirts", "en": "Skirts", "ar": "جيبات"},
+    {"slug": "sets", "en": "Sets", "ar": "أطقم"}
+  ]},
+  {"slug": "shoes", "en": "Shoes", "ar": "أحذية", "children": [
+    {"slug": "sneakers", "en": "Sneakers", "ar": "أحذية رياضية"},
+    {"slug": "formal-shoes", "en": "Formal Shoes", "ar": "أحذية كلاسيك"},
+    {"slug": "boots", "en": "Boots", "ar": "بوت"},
+    {"slug": "sandals", "en": "Sandals", "ar": "صنادل"},
+    {"slug": "heels", "en": "Heels", "ar": "كعب عالي"}
+  ]},
+  {"slug": "bags", "en": "Bags", "ar": "شنط", "children": [
+    {"slug": "handbags", "en": "Handbags", "ar": "شنط يد"},
+    {"slug": "backpacks", "en": "Backpacks", "ar": "شنط ظهر"},
+    {"slug": "crossbody", "en": "Crossbody", "ar": "شنط كروس"},
+    {"slug": "travel-bags", "en": "Travel Bags", "ar": "شنط سفر"}
+  ]},
+  {"slug": "accessories", "en": "Accessories", "ar": "إكسسوارات", "children": [
+    {"slug": "watches", "en": "Watches", "ar": "ساعات"},
+    {"slug": "jewelry", "en": "Jewelry", "ar": "مجوهرات"},
+    {"slug": "belts", "en": "Belts", "ar": "أحزمة"},
+    {"slug": "wallets", "en": "Wallets", "ar": "محافظ"},
+    {"slug": "sunglasses", "en": "Sunglasses", "ar": "نظارات شمس"},
+    {"slug": "hats", "en": "Hats", "ar": "قبعات"}
+  ]}
+]

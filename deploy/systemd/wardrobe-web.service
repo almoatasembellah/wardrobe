@@ -1,0 +1,25 @@
+# /etc/systemd/system/wardrobe-web.service
+[Unit]
+Description=Wardrobe website (Next.js)
+After=network-online.target wardrobe-api.service
+Wants=wardrobe-api.service
+
+[Service]
+Type=exec
+User=wardrobe
+Group=wardrobe
+WorkingDirectory=/srv/wardrobe/frontend
+EnvironmentFile=/srv/wardrobe/.env
+Environment=NODE_ENV=production
+ExecStart=/srv/wardrobe/frontend/node_modules/.bin/next start -H 127.0.0.1 -p 3100
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3100/ar && exit 0; sleep 2; done; exit 1'
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/wardrobe/frontend/.next/cache
+
+[Install]
+WantedBy=multi-user.target

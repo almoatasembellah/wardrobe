@@ -1,0 +1,38 @@
+[
+  {"code": "material", "en": "Material", "ar": "الخامة", "type": "enum", "filterable": true, "options": [
+    {"key": "cotton", "en": "Cotton", "ar": "قطن", "synonyms": ["cotton", "100% cotton", "cotton 100%", "pure cotton", "organic cotton", "قطن", "قطن ١٠٠٪", "قطن 100%"]},
+    {"key": "linen", "en": "Linen", "ar": "كتان", "synonyms": ["linen", "pure linen", "flax", "كتان", "لينن"]},
+    {"key": "denim", "en": "Denim", "ar": "جينز", "synonyms": ["denim", "جينز", "دنيم"]},
+    {"key": "polyester", "en": "Polyester", "ar": "بوليستر", "synonyms": ["polyester", "poly", "بوليستر", "بولي استر"]},
+    {"key": "viscose", "en": "Viscose", "ar": "فسكوز", "synonyms": ["viscose", "rayon", "فسكوز", "فيسكوز"]},
+    {"key": "wool", "en": "Wool", "ar": "صوف", "synonyms": ["wool", "merino", "صوف"]},
+    {"key": "silk", "en": "Silk", "ar": "حرير", "synonyms": ["silk", "حرير"]},
+    {"key": "leather", "en": "Leather", "ar": "جلد طبيعي", "synonyms": ["leather", "genuine leather", "real leather", "cowhide", "جلد", "جلد طبيعي", "جلد طبيعى"]},
+    {"key": "faux_leather", "en": "Faux Leather", "ar": "جلد صناعي", "synonyms": ["faux leather", "pu leather", "vegan leather", "synthetic leather", "leatherette", "جلد صناعي", "جلد صناعى"]},
+    {"key": "suede", "en": "Suede", "ar": "شمواه", "synonyms": ["suede", "شمواه", "سويد"]},
+    {"key": "nylon", "en": "Nylon", "ar": "نايلون", "synonyms": ["nylon", "نايلون"]},
+    {"key": "spandex", "en": "Elastane", "ar": "ليكرا", "synonyms": ["elastane", "spandex", "lycra", "ليكرا", "اسباندكس"]},
+    {"key": "canvas", "en": "Canvas", "ar": "كانفاس", "synonyms": ["canvas", "كانفاس"]},
+    {"key": "stainless_steel", "en": "Stainless Steel", "ar": "ستانلس ستيل", "synonyms": ["stainless steel", "steel", "ستانلس", "ستانلس ستيل"]},
+    {"key": "sterling_silver", "en": "Sterling Silver", "ar": "فضة", "synonyms": ["sterling silver", "925 silver", "silver 925", "فضة", "فضة ٩٢٥"]},
+    {"key": "gold", "en": "Gold", "ar": "ذهب", "synonyms": ["gold", "18k gold", "21k gold", "ذهب", "دهب"]}
+  ]},
+  {"code": "fit", "en": "Fit", "ar": "المقاس / القصة", "type": "enum", "filterable": true, "options": [
+    {"key": "regular", "en": "Regular", "ar": "عادي", "synonyms": ["regular", "regular fit", "classic fit"]},
+    {"key": "slim", "en": "Slim", "ar": "سليم", "synonyms": ["slim", "slim fit", "skinny"]},
+    {"key": "oversized", "en": "Oversized", "ar": "أوفر سايز", "synonyms": ["oversized", "oversize", "relaxed", "boxy", "اوفر سايز", "أوفر سايز"]},
+    {"key": "wide", "en": "Wide Leg", "ar": "واسع", "synonyms": ["wide", "wide leg", "baggy", "واسع"]}
+  ]},
+  {"code": "pattern", "en": "Pattern", "ar": "النقشة", "type": "enum", "filterable": true, "options": [
+    {"key": "solid", "en": "Solid", "ar": "سادة", "synonyms": ["solid", "plain", "سادة", "سادة"]},
+    {"key": "striped", "en": "Striped", "ar": "مقلم", "synonyms": ["striped", "stripes", "مقلم", "مخطط"]},
+    {"key": "printed", "en": "Printed", "ar": "مطبوع", "synonyms": ["printed", "graphic", "print", "مطبوع", "برنت"]},
+    {"key": "checked", "en": "Checked", "ar": "كاروهات", "synonyms": ["checked", "plaid", "check", "كاروهات", "كاروه"]}
+  ]},
+  {"code": "sleeve_length", "en": "Sleeve Length", "ar": "طول الكم", "type": "enum", "filterable": true, "options": [
+    {"key": "short", "en": "Short Sleeve", "ar": "نص كم", "synonyms": ["short sleeve", "short sleeves", "نص كم", "كم قصير"]},
+    {"key": "long", "en": "Long Sleeve", "ar": "كم طويل", "synonyms": ["long sleeve", "long sleeves", "كم طويل", "كم كامل"]},
+    {"key": "sleeveless", "en": "Sleeveless", "ar": "بدون أكمام", "synonyms": ["sleeveless", "tank", "بدون أكمام", "حمالات"]}
+  ]},
+  {"code": "made_in", "en": "Made In", "ar": "بلد الصنع", "type": "text", "filterable": false, "options": []}
+]

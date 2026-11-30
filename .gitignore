@@ -1,0 +1,53 @@
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Tooling output
+.playwright-mcp/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated media (demo images, mirrored assets)
+backend/media/
+
+# Uploaded import files (CSV)
+backend/data/
+
+# Local-only files (never upload)
+CREDENTIALS.local.md
+*.local.md
+lamma-test-data/
+*.xlsx
+docs/quality/
+
+# Runtime data: store photos, uploads, imports, evaluation output
+backend/media/*
+!backend/media/demo/
+backend/data/imports/
+backend/data/eval/visual/photos/*
+backend/data/eval/visual/results/
+!backend/data/eval/visual/photos/.gitkeep
+
+# Tool output
+*.stackdump

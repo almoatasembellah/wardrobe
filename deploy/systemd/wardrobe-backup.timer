@@ -1,0 +1,13 @@
+# /etc/systemd/system/wardrobe-backup.timer
+# Enable with: sudo systemctl enable --now wardrobe-backup.timer
+[Unit]
+Description=Run the Wardrobe backup every night
+
+[Timer]
+# 05:00 Cairo time: after the nightly price refresh, before visitors wake up.
+OnCalendar=*-*-* 05:00:00 Africa/Cairo
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target

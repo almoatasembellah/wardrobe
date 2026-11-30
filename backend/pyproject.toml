@@ -1,0 +1,73 @@
+[project]
+name = "lamma-backend"
+version = "0.1.0"
+description = "Dolaba fashion discovery platform — API and collection workers"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.14",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "celery[redis]>=5.4",
+    "pgvector>=0.3",
+    # Pillow decodes visitors' uploaded photos: the server (Python 3.12) must get 13+, which
+    # fixes dozens of decoder CVEs. Python 3.10 (local dev only) can't install it.
+    "pillow>=13; python_version >= '3.11'",
+    "pillow>=11; python_version < '3.11'",
+    # Security floors for indirect packages (pip-audit, 2026-11-30); also need Python 3.11+.
+    "filelock>=4.2.1; python_version >= '3.11'",
+    "dnspython>=2.9.2; python_version >= '3.11'",
+    "soupsieve>=4; python_version >= '3.11'",
+    "python-multipart>=0.0.18",
+    "pyjwt>=2.9",
+    "cryptography>=43",
+    "argon2-cffi>=23.1",
+]
+
+[project.optional-dependencies]
+# Reads stores whose product pages are built with JavaScript (the "rendered" adapter).
+# After installing: python -m playwright install chromium
+render = ["playwright>=1.48"]
+# Image-embedding model for visual search. For CPU-only torch on Windows/Linux:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+vision = [
+    "torch>=2.4",
+    "open_clip_torch>=2.29",
+    "transformers>=4.44",  # text tokenizer for SigLIP-family models (category detection)
+]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.seed" = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests share pytest fixtures by import and embed long fixture strings.
+"tests/*" = ["F811", "E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.File", "fastapi.Form"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

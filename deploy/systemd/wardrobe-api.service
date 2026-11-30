@@ -1,0 +1,38 @@
+# /etc/systemd/system/wardrobe-api.service
+# One API process: the photo-search model takes ~1-2 GB of RAM per process, and the rate
+# limits and the "refresh running" state live in process memory.
+[Unit]
+Description=Wardrobe API (FastAPI)
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=exec
+User=wardrobe
+Group=wardrobe
+WorkingDirectory=/srv/wardrobe/backend
+EnvironmentFile=/srv/wardrobe/.env
+Environment=HF_HOME=/srv/wardrobe/.cache/huggingface
+# Only nginx on this machine may set the visitor address (X-Forwarded-For).
+ExecStart=/srv/wardrobe/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 \
+          --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-server-header
+# "Started" only once /ready answers 200 (database reachable, migrations up to date).
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 120); do curl -fsS -o /dev/null http://127.0.0.1:8000/ready && exit 0; sleep 2; done; echo "API not ready after 4 minutes"; exit 1'
+TimeoutStartSec=300
+Restart=always
+RestartSec=5
+
+# Hardening: read-only system, writable only where the app stores files.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/wardrobe/backend/media /srv/wardrobe/.cache
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[
+  {"en": "Black", "ar": "أسود", "hex": "#000000", "family": "black", "synonyms": ["black", "jet black", "noir", "onyx", "ebony", "اسود", "أسود", "سوداء"]},
+  {"en": "White", "ar": "أبيض", "hex": "#FFFFFF", "family": "white", "synonyms": ["white", "optic white", "snow", "blanc", "ابيض", "أبيض", "بيضاء"]},
+  {"en": "Off-White", "ar": "أوف وايت", "hex": "#F5F2EA", "family": "white", "synonyms": ["off white", "off-white", "ivory", "cream", "ecru", "اوف وايت", "أوف وايت", "كريمي", "عاجي"]},
+  {"en": "Grey", "ar": "رمادي", "hex": "#8C8C8C", "family": "grey", "synonyms": ["grey", "gray", "heather grey", "charcoal", "ash", "رمادي", "رصاصي", "فحمي"]},
+  {"en": "Beige", "ar": "بيج", "hex": "#D8C7A8", "family": "beige", "synonyms": ["beige", "sand", "nude", "taupe", "stone", "بيج", "رملي"]},
+  {"en": "Brown", "ar": "بني", "hex": "#6B4226", "family": "brown", "synonyms": ["brown", "chocolate", "coffee", "tan", "camel", "cognac", "mocha", "بني", "بنى", "جملي", "كافيه"]},
+  {"en": "Navy", "ar": "كحلي", "hex": "#1F2A44", "family": "blue", "synonyms": ["navy", "navy blue", "dark blue", "midnight", "كحلي", "كحلى", "نيفي"]},
+  {"en": "Blue", "ar": "أزرق", "hex": "#2F6DB5", "family": "blue", "synonyms": ["blue", "royal blue", "cobalt", "denim", "sky blue", "baby blue", "ازرق", "أزرق", "لبني"]},
+  {"en": "Green", "ar": "أخضر", "hex": "#2E7D4F", "family": "green", "synonyms": ["green", "olive", "khaki green", "mint", "emerald", "sage", "اخضر", "أخضر", "زيتي", "منت"]},
+  {"en": "Red", "ar": "أحمر", "hex": "#C62828", "family": "red", "synonyms": ["red", "scarlet", "crimson", "احمر", "أحمر"]},
+  {"en": "Burgundy", "ar": "نبيتي", "hex": "#6D1A2B", "family": "red", "synonyms": ["burgundy", "maroon", "wine", "bordeaux", "نبيتي", "نبيتى", "عنابي", "بوردو"]},
+  {"en": "Pink", "ar": "وردي", "hex": "#E8A0B4", "family": "pink", "synonyms": ["pink", "rose", "blush", "fuchsia", "وردي", "بينك", "روز"]},
+  {"en": "Purple", "ar": "بنفسجي", "hex": "#6A3D9A", "family": "purple", "synonyms": ["purple", "violet", "lilac", "lavender", "plum", "بنفسجي", "موف", "ليلكي"]},
+  {"en": "Yellow", "ar": "أصفر", "hex": "#F2C230", "family": "yellow", "synonyms": ["yellow", "mustard", "lemon", "اصفر", "أصفر", "مستردة"]},
+  {"en": "Orange", "ar": "برتقالي", "hex": "#E8792B", "family": "orange", "synonyms": ["orange", "rust", "terracotta", "برتقالي", "طوبي"]},
+  {"en": "Khaki", "ar": "كاكي", "hex": "#B5A47A", "family": "beige", "synonyms": ["khaki", "كاكي"]},
+  {"en": "Gold", "ar": "ذهبي", "hex": "#C9A227", "family": "metallic", "synonyms": ["gold", "golden", "ذهبي", "دهبي"]},
+  {"en": "Silver", "ar": "فضي", "hex": "#C0C0C0", "family": "metallic", "synonyms": ["silver", "فضي", "سيلفر"]},
+  {"en": "Multicolor", "ar": "متعدد الألوان", "hex": null, "family": "multi", "synonyms": ["multicolor", "multi", "multicolour", "printed", "ملون", "متعدد الألوان"]}
+]

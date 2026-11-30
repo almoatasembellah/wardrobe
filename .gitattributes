@@ -1,0 +1,5 @@
+# Store text with Unix line endings in git (Windows checkouts may still show CRLF).
+* text=auto
+# Shell scripts and server configs must keep Unix line endings (a CRLF breaks bash on the server).
+*.sh text eol=lf
+deploy/** text eol=lf
