@@ -3,30 +3,74 @@
 > Pre-project quality gate. One file, one dated section per gate.
 > Labels: **Verified** (tested or measured here) · **Assumed** (read from code, not exercised) · **Recommended** · **Untested**.
 
-## الملخص بالعربي (آخر تحديث: 2026-11-30 بعد Phase B)
+## الملخص بالعربي (آخر تحديث: 2026-11-30، قبل الرفع على GitHub)
 
-- **Phase B (تجهيز النشر) خلص من ناحية الكود والملفات، واتجرب على جهازك.** الحاجة الوحيدة اللي فاضلة إنه يتنفذ على سيرفر حقيقي.
-- **الداتابيز:**
-  - فيه مستخدمين: `wardrobe_owner` للـ migrations بس، و`wardrobe_app` للموقع، وده يقدر يقرا ويكتب صفوف بس.
-  - اتجرب إن `wardrobe_app` مايقدرش يعمل أو يغيّر أو يمسح جداول، ولا يعمل داتابيز، ولا يشغّل migrations.
-  - اتجرب إن الموقع كله شغال بيه: الصفحة الأولى، والمنتجات، ودخول الأدمن، وحفظ ترتيب الصفحة، وسجل التعديلات، وتسجيل الضغطات، والـ logout.
-- **في production الـ API بيرفض يقوم** لو الإعدادات مش آمنة، أو لو متوصل بـ superuser. واتجرب الاتنين.
-- **Postgres وRedis** بقوا على `127.0.0.1` بس في docker-compose، واتأكدت منها.
-- **الـ backups:**
-  - backup كل ليلة، وكل نسخة بتتقري بعد ما تتعمل مباشرة للتأكد إنها سليمة.
-  - اتعمل استرجاع حقيقي في داتابيز جديدة، وعدد الصفوف طلع مطابق: 505 منتج، و14 براند، و2857 صورة، و6306 سعر.
-- **ملفات النشر:** nginx (HTTPS وHSTS وعنوان الزائر الحقيقي)، وsystemd (بيعيد التشغيل لوحده، ومش بيعتبر الـ API شغال غير لما `/ready` يرد)، وسكريبت تحديث.
-- **الفحوصات:**
-  - مكتبات npm: 0 ثغرات.
-  - مكتبات Python: 4 مكتبات قديمة ليها إصلاحات أمنية، أهمهم Pillow (بتفتح صور الزوار). الإصلاح محتاج Python 3.11+، فالسيرفر هياخدها لوحده. جهازك عليه 3.10 فلسه عليه النسخة القديمة.
-  - مفيش أسرار مكتوبة في الكود.
-- **الـ tests:** 250 ناجحين (كانوا 239).
-- **اللي لسه عليك:**
-  - سيرفر VPS ودومين.
-  - تغيير باسورد الأدمن.
-  - تنفيذ الخطوات اللي في الـ README على السيرفر.
-  - نسخة backup برا السيرفر.
-- **الحالة:** **جاهز للنشر من ناحية الكود.** والإطلاق نفسه مستني السيرفر.
+- **فحص Gate 3 قبل الرفع عدّى، ومفيش أي حاجة بتتعارض مع شغل الموقع.**
+  - 256 test ناجحين.
+  - `next build` نجح.
+  - npm: 0 ثغرات.
+  - مفيش أسرار ولا بيانات شخصية في الـ repo ولا في الـ history.
+  - شاشة البحث بالصورة نضيفة في فحص axe على 390 و1440، ومفيش حاجة أعرض من الشاشة.
+- **اتصلح في الفحص:** التغييرات اللي بتتعمل من سطر الأوامر كانت بتظهر في الـ Audit على إنها "deleted user"، وبقت "system / deleted user".
+- **اللي يتعارض مع النشر (مش مع الكود):**
+  - `wardrobe.multiversewebsite.com` على Hostinger shared hosting مش هيشغّل الموقع، لأنه محتاج Python وNode شغالين على طول وPostgreSQL وحوالي 2GB RAM.
+  - الحل: VPS، والـ subdomain يشاور عليه من الـ DNS.
+- **Python المحلي** لسه 3.10، وعليه Pillow قديمة، ودي للتطوير بس. السيرفر لازم يكون 3.11 أو أحدث.
+
+---
+
+## 2026-11-30 · Gate 3 re-check before the public GitHub push
+
+### 1. Scope
+Everything changed since the Phase B section:
+- photo search: `services/visual_search.py`, the evaluation script, and the suggestion chip in `ImageSearch.tsx`;
+- the catalogue command line (`app/catalog_cli.py`), the category dictionary and the new categories;
+- the bulk publish;
+- the git repository prepared for a public push.
+
+Plus the deploy target named by the owner: `wardrobe.multiversewebsite.com`.
+
+### 2. Findings
+
+| ID | Category | Severity | Evidence | Status |
+|---|---|---|---|---|
+| G3B-01 | Audit log | Low | Rows written by `catalog_cli` (no user) showed as "deleted user" on the Audit page. | **Fixed:** the label now reads "system / deleted user"; the DB can't tell the two cases apart (FK `SET NULL`). |
+| G3B-02 | Performance hygiene | Low | The index path set `enable_seqscan = off` for the rest of the request transaction. | **Fixed:** reset to `on` after ranking; image search tests 11/11. |
+| G3B-03 | Deploy fit | High (for launch) | `multiversewebsite.com` and `nodra.` sit on Hostinger shared hosting (`platform: hostinger`, `x-powered-by: PHP/8.3`). The site needs long-running Python + Node, PostgreSQL with pgvector and about 2 GB RAM. The subdomain doesn't resolve yet. | **Open:** owner decision (VPS recommended; the subdomain only needs a DNS A record). |
+| G3B-04 | Domain | Info | `multiversewebsites.com` (with an s) does not resolve; the real domain is `multiversewebsite.com`. | Noted |
+| G3B-05 | Public repo | Low | The repo has no LICENSE, so by default all rights are reserved. | Owner decision |
+| DEP-01 | Dependencies | Medium (local dev only) | pip-audit unchanged: Pillow 42, filelock 17, soupsieve 3, dnspython 2 on the local Python 3.10. The server installs fixed versions (Python ≥ 3.11 enforced by `update.sh`). | Open on this PC |
+
+### 3. Changes
+`frontend/src/app/admin/(panel)/audit/page.tsx` (label) and `backend/app/services/visual_search.py` (reset). No new dependency, schema or infrastructure.
+
+**Repo hygiene for the public push (Verified):**
+- The credentials table moved to `CREDENTIALS.local.md`, which is git-ignored.
+- Never committed: `.env`, store photos and uploads (`backend/media/*` except demo), import files, evaluation output, the Excel file, test photos, quality screenshots and tool folders.
+- The repo stores LF line endings (`* text=auto`).
+
+### 4. Verification
+
+| Check | Result |
+|---|---|
+| `pytest -q` | **256 passed** |
+| `ruff check`, `tsc --noEmit`, `eslint src` | clean |
+| `next build` (API running) | success; static admin pages, dynamic product/brand pages |
+| `npm audit` (all and `--omit=dev`) | 0 vulnerabilities |
+| Secret scan of `git log -p --all` | 0 hits (private keys, AWS/Stripe/GitHub/Slack/Google keys, JWTs, the old admin password). `gitleaks` is not installed and was not downloaded. |
+| Personal data in tracked files | none (only fake test phone numbers) |
+| axe-core 4.14.1, photo search results (suggestion state and filtered state) at 390 and 1440 | **0 violations**; no horizontal overflow; chip and ✕ are 44 × 44 px |
+| Browser source maps | off (Next.js default; no `productionBrowserSourceMaps`) |
+
+### 5. Not applicable
+- `composer audit` and `php artisan route:list`: not a PHP project.
+- Lighthouse re-run: no performance-relevant frontend change since Phase A; the photo-search change was measured with its own benchmark (see README).
+
+### 6. Remaining
+- G3B-03 hosting decision, then the server checklist in the README (VPS, DNS A record for `wardrobe`, certbot).
+- Admin password on the server.
+- Price refresh for the 6 stores that answered 429.
+- Real-phone check after deploy.
 
 ---
 

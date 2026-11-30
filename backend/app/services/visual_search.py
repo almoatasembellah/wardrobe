@@ -229,6 +229,8 @@ def search(
     use_index = index_path(db, filters, model)
     out = rank_page(True) if use_index else None
     total, rows = out if out is not None else rank_page(False)  # type: ignore[misc]
+    if use_index and db.get_bind().dialect.name == "postgresql":
+        db.execute(text("SET LOCAL enable_seqscan = on"))  # back to normal for the rest
     products: dict[uuid.UUID, Product] = {}
     if load_products and rows:
         products = {

@@ -20,7 +20,7 @@ export default function AuditPage() {
             {data.items.map((a) => (
               <tr key={a.id} className="align-top">
                 <td className="px-3 py-2 text-xs whitespace-nowrap text-ink-muted">{fmtDate(a.created_at)}</td>
-                <td className="px-3 py-2 text-xs">{a.user_email ?? "deleted user"}</td>
+                <td className="px-3 py-2 text-xs">{a.user_email ?? "system / deleted user"}</td>
                 <td className="px-3 py-2">
                   <code className="text-xs">{a.action}</code>
                 </td>
