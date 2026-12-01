@@ -1,69 +1,56 @@
+English | [العربية](README.ar.md)
+
 # Wardrobe
 
-## بيانات الدخول (Credentials)
+## What's new in this release
 
-> الباسوردات الحقيقية في `CREDENTIALS.local.md` على جهازك بس، والملف ده مش بيترفع على GitHub (موجود في `.gitignore`).
-
-| الحاجة | القيمة |
-|---|---|
-| الموقع (محلي) | http://localhost:3100 — من الموبايل: `http://<IP جهازك>:3100` |
-| لوحة التحكم | http://localhost:3100/admin |
-| دخول الأدمن | في `CREDENTIALS.local.md`. أول أدمن بيتعمل بـ `python -m app.admin_cli create-user <email> --role admin` |
-| الـ API (محلي) | http://127.0.0.1:8000 — التوثيق: http://127.0.0.1:8000/docs |
-| الداتابيز (محلي) | PostgreSQL 16 على `127.0.0.1:5432` — DB: `dolaba` — user: `dolaba` (الباسورد الافتراضي للتطوير في `docker-compose.yml`) |
-| داتابيز الـ tests | `dolaba_test` (بتتعمل لوحدها) |
-| Paymob / SMTP | من Admin ← Payments و`DOLABA_SMTP_*` في `.env`. مش محفوظين هنا |
-| السيرفر | _(لسه مفيش)_ — الداتابيز هتبقى `wardrobe` بالمستخدمين `wardrobe_app` و`wardrobe_owner`، والباسوردات في `.env` على السيرفر بس |
-
-## الجديد في الإصدار ده
-
-- **الشراء من دولاب:** زرار "اشتري من دولاب" + صفحة checkout + دفع بالكارت عن طريق **Paymob** أو **الدفع عند الاستلام**. الأوردر بيتبعت للبراند أوتوماتيك (إيميل / webhook موقّع)، أو بزرار WhatsApp جاهز.
-- **الأوردرات في الأدمن:** Orders (قائمة + تفاصيل + تغيير الحالة + إعادة الإرسال للبراند) و**New order** لتسجيل أوردر يدوي، وصفحة **Payments** لإعدادات الدفع، وكارت **Orders** في صفحة كل براند.
-- **صور الصفحة الأولى بقت حقيقية (2026-11-30):**
-  - **ليه اتغيرت:** الصور القديمة طلعت معمولة بالذكاء الاصطناعي. صور Pinterest الأصلية نفسها كانت AI (على واحدة منهم مكتوب "/prompt")، وكمان مالهاش ترخيص تجاري. اتشالت من `frontend/public/hero/`.
-  - **قسم "عن دولاب":** صور حقيقية من **Unsplash**. ترخيصها مجاني للاستخدام التجاري ومن غير إذن، وأسماء المصورين مكتوبة في آخر الموقع.
-  - **الـ hero:** رجع للصورة السابقة بطلب صاحب المشروع (2026-12-01). اتعملها نسخ أصغر للموبايل (480 و640px، 7 و11KB). ⚠️ الصورة دي معمولة بالـ AI ومن غير ترخيص تجاري، فيُفضّل تتبدّل قبل الإطلاق.
-  - **مكان الصور:** كلها في `frontend/src/lib/editorialPhotos.ts`. عشان تغيّر صورة، غيّر الـ id بس.
-  - **بانر "منتجات مختارة":** بقى بيعرض **صور البراندات نفسها**، من 4 براندات مختلفة، وبيتغير لوحده مع الكتالوج.
-  - ⚠️ **قبل الإطلاق:** خد موافقة البراندات على استخدام صورهم في البانر.
-  - **الخطوة الجاية:** تصوير خاص بدولاب بموديلز مصريين.
-- **أدوات الكسب من الموقع (2026-11-30):**
-  - **«مُموّل»:** كلمة بتظهر على منتجات البراند المدفوع في الأماكن المختارة بس (Featured وPinned)، والبراند بيبقى مدفوع لحد تاريخ معيّن.
-  - **كود خصم:** لكل براند، بيظهر في صفحة المنتج ومعاه زرار نسخ.
-  - **`utm_source=wardrobe`:** بيتضاف أوتوماتيك على كل لينك بيروح للمتجر.
-  - **تقرير شهري لكل براند:** في Admin ← Brand reports، ويتصدّر CSV أو PDF.
-  - **صفحات جديدة:** الشروط، والخصوصية، و«للبراندات» وفيها فورم تسجيل.
-  - **الداتابيز:** migration جديد `e6b1f2a9c4d7` بيضيف 4 أعمدة في `brands` (`sponsored_until`، و`discount_code`، و`discount_note`، و`discount_note_ar`).
-- **نشر المنتجات وتكملة بياناتها (2026-11-30):**
-  - **اتنشر:** 456 منتج كانوا في review.
-  - **اتكمّل:** القسم لـ 141 منتج، من بيانات المتجر المتخزنة (نوع المنتج والاسم والـ tags) بعد ما زودت كلمات في القاموس.
-  - **أقسام جديدة:** Shorts وSkirts وSets.
-  - **البراندات:** Tgs وVega وMzaco اتفعّلوا، و`https://beyondegy.net/` اتغيّر اسمه لـ **Beyond**.
-  - **فضلوا في review:** 17 منتج، 16 مالهمش قسم واضح وواحد من غير صورة.
-  - **النوع (رجالي/حريمي):** ماتملاش غير لو مكتوب في بيانات المتجر.
-  - **الأمر:** `python -m app.catalog_cli` (`add-categories` / `reclassify` / `publish` / `brand-status`)، وكلهم فيهم `--dry-run`، وبيكتبوا في الـ audit log.
-- **البحث بالصورة أدق:** المنتج الصح بقى في أول 10 نتايج في 99% من الاختبارات بدل 54%. نوع القطعة بقى اقتراح بدل فلتر. وفيه اختبار دقة (`python -m app.vision.evaluate`)، والبحث بيفضل سريع لما الكتالوج يكبر.
-- **مسح البراند:** بيوريك عدد منتجاته وكام منهم ظاهر في الموقع دلوقتي، ولو فيه منتجات ظاهرة لازم تكتب اسم البراند عشان تأكد. المسح بيخفي البراند ومنتجاته كلها، وبيوقف مصادر السحب بتاعته.
-- **الاسم الظاهر:** **Wardrobe / دولاب** (في الموقع والأدمن والإيميلات). الأسماء التقنية فضلت زي ما هي عشان مفيش حاجة تبوظ: الإعدادات `DOLABA_*`، والداتابيز `dolaba`، والـ headers `X-Dolaba-*`، وأرقام الأوردرات `DLB-` و`DLG-`.
-- **ترتيب المنتجات في كل مكان:** صفحة **Product order** بقت فيها Featured products وNew arrivals وكل قسم وكل براند.
-- **لوجو البراند:** زرار يدوّر على اللوجو في موقع البراند ويطلعلك اختيارات، أو ترفع اللوجو بنفسك. اللوجو بيتحفظ في `backend/media/brand-logos/`.
-- **قسم العروض (On sale):** بيجمع كل المنتجات اللي عليها خصم في الصفحة الأولى، وترتيبه من Product order (`GET /api/v1/home` بيرجّع `on_sale` و`on_sale_total`).
-- **خلفية الموقع:** بيج فاتح (`#f7f3ee`) بدل الأبيض.
-- **صورة أول الصفحة:** دولاب مفتوح، النسخة الرمادي ظاهرة والنسخة الملونة بتظهر تحت الماوس أو الصباع. فيه نسخة معكوسة للعربي. اتعملت بـ `python -m app.seed.hero_images`.
-- **صفحة أولى جديدة:** الصورة بتاعتك (`frontend/public/hero/wardrobe-hero.webp`: راجل بالبالطو، وقطع على البوديوم، وبنت بالبليزر، من غير كلام مكتوب) بعرض الشاشة. تحته لوحة زجاج فيها **البحث بالصورة** كأكبر زرار وأوضحه (برتقاني ونابض)، وكمان زرار برتقاني للبحث بالصورة في الهيدر في كل الصفحات.
-- **Fit ID:** المقاسات بتتحفظ على جهاز العميل، وجداول مقاسات لكل براند وقسم من الأدمن (+ CSV)، ونصيحة المقاس في صفحة المنتج (`POST /api/v1/fit/recommend`).
-- **One Order:** سلة واحدة لكذا براند ودفعة واحدة (`POST /api/v1/orders/cart`)، وبتتقسم أوردر لكل براند (DLB-…) تحت مجموعة واحدة (DLG-…). الشحن لكل براند.
-- **Build My Outfit:** لوك كامل من براندات مختلفة على حسب الميزانية والمناسبة والستايل، بالذكاء الاصطناعي + قواعد (`POST /api/v1/outfits`).
-- **Prices & stock (الأسعار والمقاسات):**
-  - تحديث من كل المتاجر بزرار، وأوتوماتيك كل ليلة الساعة ٣ بتوقيت القاهرة (`DOLABA_SCHEDULER=true`).
-  - تعديل يدوي لكل مقاس: السعر، والسعر قبل الخصم، ومتاح ولا خلصان. التعديل اليدوي بيتقفل 🔒 والتحديث من المتجر مش بيغيّره.
-  - سجل "What changed".
-  - المقاسات الخلصانة بتظهر مشطوبة في الموقع.
-- **Home page (ترتيب الصفحة الأولى):** صفحة في الأدمن بتختار منها ترتيب الأقسام وتخفي اللي مش عايزه، والمنتجات المختارة (Featured products) وترتيبها، والبراندات المختارة، وترتيب الأقسام (Categories). الإعداد متخزن في `app_settings` (المفتاح `home_layout`)، والموقع بيقراه من `GET /api/v1/home`.
-- **Product order (ترتيب المنتجات):** صفحة في الأدمن بتختار منها لكل قسم (وكمان لـ "كل المنتجات") المنتجات اللي تظهر الأول وبأي ترتيب، والباقي بييجي بعدها من الأحدث للأقدم. الترتيب الافتراضي في الموقع بقى **"المقترح"** (`sort=featured`). الإعداد متخزن في `app_settings` (المفتاح `product_order`).
-- **Featured products:** قسم جديد في الصفحة الأولى، فوقه صورة كبيرة، وتحته المنتجات اللي اخترتها بالترتيب. لو مااخترتش حاجة، بيعرض منتجات عليها خصم.
-- **قسم "عن دولاب":** خلفية دافية وصورتين بدل المساحة الفاضية، واتشال عنوان "إزاي بنشتغل" (اللينك في القائمة بقى "عن دولاب").
-- **الأدمن:** شكل جديد (sidebar غامق بأيقونات، كروت، أزرار وخانات أكبر، drawer على الموبايل).
+- **Buy through Wardrobe:** a "Buy from Wardrobe" button + a checkout page + card payment via **Paymob** or **cash on delivery**. The order is sent to the brand automatically (email / signed webhook), or through a ready-made WhatsApp button.
+- **Orders in the admin:** Orders (list + details + status change + re-send to the brand), **New order** to record a manual order, a **Payments** page for payment settings, and an **Orders** card on every brand's page.
+- **Home page photos are now real (2026-11-30):**
+  - **Why they changed:** the old photos turned out to be AI-generated. The original Pinterest photos were themselves AI (one of them had "/prompt" written on it), and they had no commercial license either. They were removed from `frontend/public/hero/`.
+  - **"About Wardrobe" section:** real photos from **Unsplash**. Their license is free for commercial use without permission, and the photographers' names are listed at the bottom of the site.
+  - **The hero:** went back to the previous image at the project owner's request (2026-12-01). Smaller versions were made for phones (480 and 640px, 7 and 11KB). ⚠️ This image is AI-generated and has no commercial license, so it should preferably be replaced before launch.
+  - **Where the photos live:** all in `frontend/src/lib/editorialPhotos.ts`. To change a photo, just change the id.
+  - **"Featured products" banner:** now shows **the brands' own photos**, from 4 different brands, and changes by itself with the catalog.
+  - ⚠️ **Before launch:** get the brands' approval to use their photos in the banner.
+  - **Next step:** a dedicated Wardrobe photo shoot with Egyptian models.
+- **Monetization tools (2026-11-30):**
+  - **"Sponsored":** a label shown on a paying brand's products in selected spots only (Featured and Pinned); the brand stays paid until a set date.
+  - **Discount code:** per brand, shown on the product page with a copy button.
+  - **`utm_source=wardrobe`:** added automatically to every link that goes to the store.
+  - **Monthly report per brand:** in Admin → Brand reports, exportable as CSV or PDF.
+  - **New pages:** Terms, Privacy, and "For brands" with a sign-up form.
+  - **Database:** a new migration `e6b1f2a9c4d7` adds 4 columns to `brands` (`sponsored_until`, `discount_code`, `discount_note`, `discount_note_ar`).
+- **Publishing products and completing their data (2026-11-30):**
+  - **Published:** 456 products that were in review.
+  - **Completed:** the category for 141 products, from the stored store data (product type, name and tags) after adding words to the dictionary.
+  - **New categories:** Shorts, Skirts and Sets.
+  - **Brands:** Tgs, Vega and Mzaco were activated, and `https://beyondegy.net/` was renamed to **Beyond**.
+  - **Still in review:** 17 products, 16 without a clear category and one without a photo.
+  - **Gender (men/women):** only filled in when it's written in the store's data.
+  - **The command:** `python -m app.catalog_cli` (`add-categories` / `reclassify` / `publish` / `brand-status`); all of them have `--dry-run` and write to the audit log.
+- **More accurate search by photo:** the right product is now in the top 10 results in 99% of tests instead of 54%. The garment type is now a suggestion instead of a filter. There's an accuracy test (`python -m app.vision.evaluate`), and search stays fast as the catalog grows.
+- **Deleting a brand:** shows you how many products it has and how many of them are currently visible on the site; if some are visible, you must type the brand's name to confirm. Deleting hides the brand and all its products, and stops its collection sources.
+- **Display name:** **Wardrobe / دولاب** (on the site, the admin and the emails). Technical names stayed as they are so nothing breaks: the settings `DOLABA_*`, the database `dolaba`, the headers `X-Dolaba-*`, and the order numbers `DLB-` and `DLG-`.
+- **Product order everywhere:** the **Product order** page now covers Featured products, New arrivals, every category and every brand.
+- **Brand logo:** a button that looks for the logo on the brand's website and gives you options, or you upload the logo yourself. The logo is saved in `backend/media/brand-logos/`.
+- **On sale section:** gathers all discounted products on the home page, ordered from Product order (`GET /api/v1/home` returns `on_sale` and `on_sale_total`).
+- **Site background:** light beige (`#f7f3ee`) instead of white.
+- **Top-of-page image:** an open wardrobe; the grey version is shown and the colored version appears under the mouse or finger. There's a mirrored version for Arabic. Made with `python -m app.seed.hero_images`.
+- **New home page:** your image (`frontend/public/hero/wardrobe-hero.webp`: a man in a coat, pieces on the podium, a girl in a blazer, with no text) at full screen width. Below it a glass panel with **search by photo** as the biggest and clearest button (orange and pulsing), plus an orange search-by-photo button in the header on every page.
+- **Fit ID:** sizes are saved on the customer's device, size charts per brand and category from the admin (+ CSV), and size advice on the product page (`POST /api/v1/fit/recommend`).
+- **One Order:** one cart for several brands and one payment (`POST /api/v1/orders/cart`), split into one order per brand (DLB-…) under one group (DLG-…). Shipping is per brand.
+- **Build My Outfit:** a complete look from different brands based on budget, occasion and style, using AI + rules (`POST /api/v1/outfits`).
+- **Prices & stock:**
+  - Refresh from all stores with a button, and automatically every night at 3 AM Cairo time (`DOLABA_SCHEDULER=true`).
+  - Manual edit per size: price, price before discount, and in stock or sold out. A manual edit gets locked 🔒 and the store refresh doesn't change it.
+  - A "What changed" log.
+  - Sold-out sizes appear struck through on the site.
+- **Home page (home page layout):** an admin page where you choose the order of the sections and hide the ones you don't want, the Featured products and their order, the featured brands, and the order of the Categories. The setting is stored in `app_settings` (key `home_layout`), and the site reads it from `GET /api/v1/home`.
+- **Product order:** an admin page where you choose, for each category (and also for "All products"), which products appear first and in what order; the rest come after them from newest to oldest. The default sort on the site is now **"Recommended"** (`sort=featured`). The setting is stored in `app_settings` (key `product_order`).
+- **Featured products:** a new section on the home page, with a large image above it and the products you picked below it, in order. If you haven't picked any, it shows discounted products.
+- **"About Wardrobe" section:** a warm background and two photos instead of the empty space, and the "How we work" heading was removed (the menu link is now "About Wardrobe").
+- **Admin:** a new look (dark sidebar with icons, cards, bigger buttons and fields, a drawer on mobile).
 
 ---
 
@@ -78,89 +65,89 @@ See [`docs/LAMMA-spec-v1.md`](docs/LAMMA-spec-v1.md) for the approved product & 
 specification, and [`docs/architecture.md`](docs/architecture.md) for how this repository
 implements it.
 
-## الأمان والسرعة قبل النشر (من QUALITY_REPORT.md)
+## Security and speed before deployment (from QUALITY_REPORT.md)
 
-- **تقرير الجودة:** `QUALITY_REPORT.md` في أول المشروع. فيه كل اللي اتفحص، والنتايج، واللي لسه محتاج يتعمل وقت النشر.
-- **الحماية اللي اتضافت:**
-  - **الـ Headers:** الموقع والـ API بيبعتوا security headers (CSP وX-Frame-Options وnosniff وReferrer-Policy). وصفحة `/docs` بتاعة الـ API مقفولة غير في وضع development.
-  - **حد عدد الطلبات:**
-    - البحث بالصورة: 20 بحث في الدقيقة لكل عميل، ومش أكتر من بحثين في نفس اللحظة للسيرفر كله.
-    - نسّقلي لوك: 20 في الدقيقة.
-    - نصيحة المقاس: 60 في الدقيقة.
-    - تسجيل الضغطات على "الذهاب للمتجر": 60 في الدقيقة.
-  - **الـ Logout بقى بيقفل الجلسة على كل الأجهزة.** وكمان تغيير الباسورد أو الدور (role) أو إيقاف الحساب بيقفل الجلسات القديمة. ده عن طريق عمود `users.session_version`.
-  - **السيرفر مش بيفتح أي عنوان داخلي:** زي 127.0.0.1 أو 10.x أو 192.168.x أو 169.254.169.254، ولا لو جاله redirect ليه. ده بيشمل جلب المتاجر واللوجوهات وwebhook البراندات. لو محتاج تجرب متجر على شبكتك المحلية، خلّي `DOLABA_ALLOW_PRIVATE_FETCH=true` مؤقتًا.
-- **الصور:**
-  - صور المنتجات اللي على Shopify بتتطلب بالمقاس المناسب (`width=`) بدل الحجم الأصلي.
-  - صور الصفحة الأولى ليها نسخ أصغر (900 و1200 و1672) في `frontend/public/hero/`.
-  - الصورة التانية اللي بتظهر لما الماوس يعدّي على المنتج مش بتتحمل على الموبايل.
-- **النشر على السيرفر:** كل الخطوات في القسم اللي جاي "النشر على سيرفر". ملفات النشر الجاهزة في فولدر `deploy/`.
+- **Quality report:** `QUALITY_REPORT.md` at the root of the project. It has everything that was checked, the results, and what still needs to be done at deployment time.
+- **Protections added:**
+  - **Headers:** the site and the API send security headers (CSP, X-Frame-Options, nosniff and Referrer-Policy). The API's `/docs` page is closed except in development mode.
+  - **Rate limits:**
+    - Search by photo: 20 searches per minute per customer, and no more than two searches at the same moment for the whole server.
+    - Style me a look: 20 per minute.
+    - Size advice: 60 per minute.
+    - Logging clicks on "Go to store": 60 per minute.
+  - **Logout now ends the session on all devices.** Changing the password or the role, or deactivating the account, also ends old sessions. This is done with the `users.session_version` column.
+  - **The server won't open any internal address:** such as 127.0.0.1, 10.x, 192.168.x or 169.254.169.254, not even if it gets a redirect to one. This covers fetching stores, logos and the brands' webhooks. If you need to try a store on your local network, set `DOLABA_ALLOW_PRIVATE_FETCH=true` temporarily.
+- **Images:**
+  - Product images on Shopify are requested at the right size (`width=`) instead of the original size.
+  - Home page images have smaller versions (900, 1200 and 1672) in `frontend/public/hero/`.
+  - The second image that appears when the mouse hovers over a product isn't loaded on mobile.
+- **Deploying to the server:** all the steps are in the next section, "Deploying to a server". The ready-made deploy files are in the `deploy/` folder.
 
-## النشر على سيرفر (VPS)
+## Deploying to a server (VPS)
 
-الموقع ده Python (FastAPI) + Node (Next.js) + PostgreSQL، فمش هينفع على cPanel/shared hosting العادي.
-محتاج **VPS** (مثلًا Hostinger VPS أو DigitalOcean أو Contabo) عليه **Ubuntu 24.04**، وفيه على الأقل **4GB RAM**، لأن البحث بالصورة بيستهلك حوالي 1.5–2GB.
+This site is Python (FastAPI) + Node (Next.js) + PostgreSQL, so it won't work on regular cPanel/shared hosting.
+It needs a **VPS** (for example Hostinger VPS, DigitalOcean or Contabo) running **Ubuntu 24.04**, with at least **4GB RAM**, because search by photo uses about 1.5–2GB.
 
-### الملفات الجاهزة في `deploy/`
+### Ready-made files in `deploy/`
 
-| الملف | بيعمل إيه |
+| File | What it does |
 |---|---|
-| `deploy/env.production.example` | قالب ملف `.env` بتاع السيرفر. الـ API **بيرفض يشتغل** لو فيه قيمة مش آمنة، وبيقولك إيه اللي غلط. |
-| `deploy/postgres/create_roles.sql` | بيعمل الداتابيز ومستخدمين: `wardrobe_owner` (للـ migrations بس) و`wardrobe_app` (اللي الموقع بيستخدمه: يقرا ويكتب صفوف، لكن مايقدرش يغيّر أو يمسح جداول). |
-| `deploy/nginx/wardrobe.conf` | إعدادات nginx: HTTPS، وHSTS، وعنوان الزائر الحقيقي (`X-Forwarded-For`)، وحد طلبات على تسجيل الدخول، والصور من الديسك مع cache طويل. |
-| `deploy/systemd/wardrobe-api.service` | بيشغّل الـ API، وبيرجّعه لوحده لو وقع، ومابيعتبرهوش "شغال" غير لما `/ready` يرد 200. |
-| `deploy/systemd/wardrobe-web.service` | بيشغّل الموقع (Next.js). |
-| `deploy/systemd/wardrobe-backup.*` | backup كل ليلة الساعة 5 الفجر بتوقيت القاهرة. |
-| `deploy/backup/backup.sh` و`restore.sh` | الـ backup والاسترجاع. اتجربوا هنا على نسخة حقيقية، والأرقام طلعت مطابقة. |
-| `deploy/update.sh` | أي تحديث بعد كده: بيعمل backup، وmigrations، وbuild، ويعيد التشغيل. |
+| `deploy/env.production.example` | Template for the server's `.env` file. The API **refuses to start** if any value is unsafe, and tells you what's wrong. |
+| `deploy/postgres/create_roles.sql` | Creates the database and two users: `wardrobe_owner` (for migrations only) and `wardrobe_app` (the one the site uses: it reads and writes rows, but can't alter or drop tables). |
+| `deploy/nginx/wardrobe.conf` | nginx settings: HTTPS, HSTS, the visitor's real address (`X-Forwarded-For`), a rate limit on sign-in, and images from disk with a long cache. |
+| `deploy/systemd/wardrobe-api.service` | Runs the API, restarts it by itself if it crashes, and only considers it "running" once `/ready` returns 200. |
+| `deploy/systemd/wardrobe-web.service` | Runs the site (Next.js). |
+| `deploy/systemd/wardrobe-backup.*` | A backup every night at 5 AM Cairo time. |
+| `deploy/backup/backup.sh` and `restore.sh` | Backup and restore. They were tested here on a real copy, and the numbers matched. |
+| `deploy/update.sh` | Any later update: takes a backup, runs migrations, builds, and restarts. |
 
-### الخطوات أول مرة (بالترتيب)
+### First-time steps (in order)
 
-1. **جهّز السيرفر:**
+1. **Prepare the server:**
    ```bash
    sudo apt update && sudo apt install -y nginx postgresql-16 postgresql-16-pgvector python3-venv python3-dev build-essential curl certbot python3-certbot-nginx
    curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
    sudo adduser --system --group --home /srv/wardrobe wardrobe
    ```
-   ⚠️ لازم Python 3.11 أو أحدث (Ubuntu 24.04 فيه 3.12). إصلاحات الأمان بتاعة Pillow محتاجاها.
-2. **ارفع الكود** على `/srv/wardrobe` (git أو zip). **ماترفعش** `.env` بتاع جهازك، ولا `README.md` ده (فيه باسوردات)، ولا `node_modules` أو `.venv`.
-3. **الداتابيز:** اعمل باسوردين طوال (`openssl rand -hex 24`) وشغّل:
+   ⚠️ Python 3.11 or newer is required (Ubuntu 24.04 has 3.12). Pillow's security fixes need it.
+2. **Upload the code** to `/srv/wardrobe` (git or zip). **Don't upload** your machine's `.env`, `node_modules` or `.venv`.
+3. **Database:** create two long passwords (`openssl rand -hex 24`) and run:
    ```bash
    sudo -u postgres psql -v ON_ERROR_STOP=1 -v owner_password="'PASS1'" -v app_password="'PASS2'" -v db_name=wardrobe -f /srv/wardrobe/deploy/postgres/create_roles.sql
    ```
-   Postgres على Ubuntu بيسمع على `127.0.0.1` بس من الأول، سيبه كده.
-4. **ملف الإعدادات:** `cp deploy/env.production.example .env`، واملا القيم: الباسوردين، و`DOLABA_SECRET_KEY` جديد، والدومين. وبعدها `chmod 600 .env`.
-5. **التشغيل الأول:** `sudo -u wardrobe bash deploy/update.sh`. ده بيسطّب الحاجات، ويعمل الجداول، ويبني الموقع.
-   أول مرة بس: `backend/.venv/bin/pip install -e "backend[vision]"`، وبعدها `python -m app.seed.seed`، وبعدها لو عايز داتا demo: `python -m app.seed.demo`.
-6. **systemd:** انسخ ملفات `deploy/systemd/*` لـ `/etc/systemd/system/`، وبعدها:
+   Postgres on Ubuntu listens on `127.0.0.1` only by default; leave it that way.
+4. **Settings file:** `cp deploy/env.production.example .env`, and fill in the values: the two passwords, a new `DOLABA_SECRET_KEY`, and the domain. Then `chmod 600 .env`.
+5. **First run:** `sudo -u wardrobe bash deploy/update.sh`. This installs the dependencies, creates the tables, and builds the site.
+   First time only: `backend/.venv/bin/pip install -e "backend[vision]"`, then `python -m app.seed.seed`, then, if you want demo data: `python -m app.seed.demo`.
+6. **systemd:** copy the `deploy/systemd/*` files to `/etc/systemd/system/`, then:
    ```bash
    sudo systemctl daemon-reload && sudo systemctl enable --now wardrobe-api wardrobe-web wardrobe-backup.timer
    ```
-   وعشان `update.sh` يقدر يعيد التشغيل، ضيف السطر ده بـ `sudo visudo -f /etc/sudoers.d/wardrobe`:
+   So that `update.sh` can restart the services, add this line with `sudo visudo -f /etc/sudoers.d/wardrobe`:
    `wardrobe ALL=NOPASSWD: /usr/bin/systemctl restart wardrobe-api, /usr/bin/systemctl restart wardrobe-web`
-7. **nginx وHTTPS:** انسخ `deploy/nginx/wardrobe.conf` لـ `/etc/nginx/sites-available/wardrobe`، وغيّر `wardrobe.example` للدومين بتاعك، واعمل link في `sites-enabled`. وبعدها:
-   `sudo certbot --nginx -d دومينك -d www.دومينك` ثم `sudo nginx -t && sudo systemctl reload nginx`.
-8. **أول أدمن:** `cd backend && .venv/bin/python -m app.admin_cli create-user الإيميل --role admin --name "Al-Mutasim Bellah"`. الباسورد بيظهر **مرة واحدة**، فاحفظه في password manager.
-9. **الـ backup:** اعمل `/etc/wardrobe/backup.env` (`chmod 600`، ملكية `wardrobe`) وجواه:
+7. **nginx and HTTPS:** copy `deploy/nginx/wardrobe.conf` to `/etc/nginx/sites-available/wardrobe`, change `wardrobe.example` to your domain, and create a link in `sites-enabled`. Then:
+   `sudo certbot --nginx -d yourdomain -d www.yourdomain` then `sudo nginx -t && sudo systemctl reload nginx`.
+8. **First admin:** `cd backend && .venv/bin/python -m app.admin_cli create-user the-email --role admin --name "Al-Mutasim Bellah"`. The password is shown **once**, so save it in a password manager.
+9. **Backup:** create `/etc/wardrobe/backup.env` (`chmod 600`, owned by `wardrobe`) containing:
    `BACKUP_DB_URL=postgresql://wardrobe_owner:PASS1@127.0.0.1:5432/wardrobe`.
-   وبعدها جرّبه مرة: `sudo systemctl start wardrobe-backup && journalctl -u wardrobe-backup -n 20`.
-   ويُفضّل نسخة برا السيرفر كمان: اضبط `rclone` وحط `RCLONE_REMOTE`.
-10. **الـ firewall:** `sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable`.
+   Then try it once: `sudo systemctl start wardrobe-backup && journalctl -u wardrobe-backup -n 20`.
+   A copy off the server is also recommended: set up `rclone` and set `RCLONE_REMOTE`.
+10. **Firewall:** `sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable`.
 
-### بعد النشر
+### After deployment
 
-- **التحديث:** ارفع الكود الجديد، وبعدها `sudo -u wardrobe bash deploy/update.sh`.
-- **حالة الموقع:** `curl http://127.0.0.1:8000/ready` من على السيرفر، ولازم يرد `"status":"ok"`. لو `migrations: behind` يبقى `alembic upgrade head` ماتعملش.
-- **السجلات:** `journalctl -u wardrobe-api -f` و`journalctl -u wardrobe-web -f`.
-- **الاسترجاع:** `deploy/backup/restore.sh <ملف .dump> <رابط داتابيز فاضية> [ملف الصور]`. السكريبت بيرفض يكتب على داتابيز فيها جداول.
+- **Updating:** upload the new code, then `sudo -u wardrobe bash deploy/update.sh`.
+- **Site status:** `curl http://127.0.0.1:8000/ready` from the server; it must return `"status":"ok"`. If it says `migrations: behind`, `alembic upgrade head` wasn't run.
+- **Logs:** `journalctl -u wardrobe-api -f` and `journalctl -u wardrobe-web -f`.
+- **Restore:** `deploy/backup/restore.sh <.dump file> <empty database URL> [images file]`. The script refuses to write over a database that has tables.
 
-### الحماية اللي في ملفات النشر
+### Protections in the deploy files
 
-- **مستخدم الداتابيز:** الموقع بيشتغل بـ `wardrobe_app`. لو حد لقى ثغرة SQL، مش هيقدر يمسح جداول أو يعمل مستخدمين. ولو `.env` فيه superuser، الـ API بيرفض يشتغل في production.
-- **الـ API في production بيرفض يقوم** لو `DOLABA_SECRET_KEY` قصير أو افتراضي، أو `DOLABA_COOKIE_SECURE` مش true، أو أي عنوان مش https، أو CORS فيه localhost.
-- **nginx بيكتب عنوان الزائر بنفسه** (`X-Forwarded-For $remote_addr`)، وuvicorn بيصدّق الـ header ده من 127.0.0.1 بس. فمحدش يقدر يزوّر عنوانه ويتخطى حد الطلبات.
-- **في docker-compose** (على جهازك)، Postgres وRedis بقوا على `127.0.0.1` بس، فمحدش على الـ Wi-Fi يقدر يوصلهم.
-- **التحديث الليلي للأسعار** بيشتغل مرة واحدة بس حتى لو فيه أكتر من process، عن طريق PostgreSQL advisory lock.
+- **Database user:** the site runs as `wardrobe_app`. If someone finds an SQL flaw, they can't drop tables or create users. And if `.env` has a superuser, the API refuses to start in production.
+- **In production the API refuses to start** if `DOLABA_SECRET_KEY` is short or the default, if `DOLABA_COOKIE_SECURE` isn't true, if any address isn't https, or if CORS includes localhost.
+- **nginx writes the visitor's address itself** (`X-Forwarded-For $remote_addr`), and uvicorn only trusts that header from 127.0.0.1. So nobody can fake their address to get around the rate limits.
+- **In docker-compose** (on your machine), Postgres and Redis are bound to `127.0.0.1` only, so nobody on the Wi-Fi can reach them.
+- **The nightly price refresh** runs only once even if there's more than one process, using a PostgreSQL advisory lock.
 
 ## Repository layout
 
@@ -215,7 +202,7 @@ http://127.0.0.1:8000/docs (API docs). Stop a server with `Ctrl+C`.
 
 ```powershell
 cd E:\WorkShop\Programming\LAMMA\backend
-.\.venv\Scripts\python.exe -m app.admin_cli reset-password admin@lamma.local
+.\.venv\Scripts\python.exe -m app.admin_cli reset-password you@example.com
 ```
 
 ## Local development
@@ -330,28 +317,28 @@ python -m app.vision.indexer     # embeds every product image that has no vector
   photos right away (when the API has the model loaded).
 - Without the `vision` extra the API runs normally and `/api/v1/search/image` returns 503.
 
-#### دقة البحث بالصورة وسرعته (2026-11-30)
+#### Search-by-photo accuracy and speed (2026-11-30)
 
-- **الكود:** البحث كله في `app/services/visual_search.py`. الـ API واختبار الدقة الاتنين بيستخدموه، فبيقيسوا نفس الحاجة بالظبط.
-- **اختبار الدقة:** `python -m app.vision.evaluate`، وده للقراءة بس. فيه 3 أنواع أسئلة:
-  - صورة تانية لنفس المنتج.
-  - صورة متعدّلة عشان تشبه صورة موبايل: مقصوصة ومايلة وعلى خلفية زحمة.
-  - صورك الحقيقية من `data/eval/visual/cases.csv`.
-- **أول نتيجة (226 سؤال، 17 منتج ظاهر):**
+- **The code:** all of the search is in `app/services/visual_search.py`. The API and the accuracy test both use it, so they measure exactly the same thing.
+- **Accuracy test:** `python -m app.vision.evaluate`, and it's read-only. It has 3 kinds of queries:
+  - Another photo of the same product.
+  - A photo edited to look like a phone photo: cropped, tilted and on a busy background.
+  - Your real photos from `data/eval/visual/cases.csv`.
+- **First result (226 queries, 17 visible products):**
 
   | | R@1 | R@10 |
   |---|---|---|
-  | قبل: فلتر القسم الأوتوماتيك | 52% | 54% |
-  | بعد: الترتيب بالشبه بس، والقسم اقتراح | **94%** | **99%** |
+  | Before: automatic category filter | 52% | 54% |
+  | After: ranking by similarity only, category as a suggestion | **94%** | **99%** |
 
-  الموديل نفسه كان ممتاز من الأول. اللي كان بيضيّع النتيجة إن تخمين القسم كان **فلتر إجباري**: لو التخمين غلط (بيصيب 57% بس)، أو المنتج مالوش قسم، المنتج الصح كان بيختفي خالص.
-  دلوقتي التخمين بقى اقتراح ("شكلها: … · اعرض دول بس"). وفيه `CATEGORY_BONUS` لو حبيت تدي القسم وزن خفيف بعدين، وقيمته 0 لأن أي قيمة قللت الدقة في الاختبار.
-- **السرعة لما الكتالوج يكبر:**
-  - لحد 20 ألف صورة: مقارنة كاملة (exact scan)، ودي دقيقة وسريعة في الحجم ده.
-  - أكتر من كده، ومن غير فلتر قسم أو براند: الموقع بياخد أقرب 400 صورة من الـ HNSW index.
-  - **اتجرب على 117 ألف صورة:** 47ms بدل 892ms (أسرع 19 مرة)، والنتايج نفسها في 98.6% من الحالات.
-  - لو الـ index مالقاش نتايج كفاية، الموقع بيرجع للمقارنة الكاملة لوحده.
-- **ملحوظة:** 3 من الـ 17 منتج الظاهرين مالهمش قسم. حطلهم قسم من الأدمن.
+  The model itself was excellent from the start. What was ruining the result was that the category guess was a **mandatory filter**: if the guess was wrong (it's right only 57% of the time), or the product had no category, the right product disappeared completely.
+  Now the guess is a suggestion ("Looks like: … · show only these"). There's a `CATEGORY_BONUS` if you want to give the category a light weight later; its value is 0 because any value lowered accuracy in the test.
+- **Speed as the catalog grows:**
+  - Up to 20 thousand images: a full comparison (exact scan), which is accurate and fast at that size.
+  - Beyond that, and without a category or brand filter: the site takes the nearest 400 images from the HNSW index.
+  - **Tested on 117 thousand images:** 47ms instead of 892ms (19 times faster), with the same results in 98.6% of cases.
+  - If the index doesn't find enough results, the site falls back to the full comparison by itself.
+- **Note:** 3 of the 17 visible products have no category. Give them one from the admin.
 
 > **Upgrading an existing local database:** the Postgres image changed from
 > `postgres:16-alpine` to `pgvector/pgvector:pg16`. Alpine (musl) and Debian (glibc) sort
