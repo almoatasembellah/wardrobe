@@ -252,3 +252,22 @@ def test_on_sale_section_lists_discounted_products_pinned_first(clean_order) -> 
     # The "View all deals" page uses the same order.
     listed = client.get("/api/v1/products?discounted=true").json()["items"]
     assert listed[0]["id"] == ids[-1]
+
+
+def test_home_carries_counts_and_featured_brands(clean_layout) -> None:
+    """The home page needs one call: counts and featured brand cards come with /home."""
+    client = TestClient(app)
+    home = client.get("/api/v1/home").json()
+    products_total = client.get("/api/v1/products", params={"page_size": 1}).json()["total"]
+    brands_total = client.get("/api/v1/brands", params={"page_size": 1}).json()["total"]
+    assert home["stats"] == {
+        "products": products_total,
+        "brands": brands_total,
+        "on_sale": home["on_sale_total"],
+    }
+    details = home["featured_brand_details"]
+    assert details and all(
+        {"slug", "name", "active_product_count", "categories"} <= d.keys() for d in details
+    )
+    if home["featured_brands"]:
+        assert [d["slug"] for d in details] == home["featured_brands"]

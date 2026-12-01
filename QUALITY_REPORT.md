@@ -19,6 +19,71 @@
 
 ---
 
+## 2026-11-30 · Home page photos replaced with real, licensed photographs
+
+### Why
+The editorial images looked AI-made because they were.
+- The Pinterest "model" originals are themselves AI images. One carries "/prompt" and "промт в описании"; others are a fake Vogue cover and a fake store mockup.
+- The site's group scenes were composited from them.
+- None had a commercial licence, and they were in a public repo.
+
+### Change
+- **Hero and About collage:** Unsplash photos (Unsplash License: free commercial use, no permission needed).
+  - Credits in the footer.
+  - Ids in `frontend/src/lib/editorialPhotos.ts`.
+  - Served from Unsplash's image CDN, resized per screen.
+  - `preconnect` and `preload` for the hero.
+- **"Featured products" banner:** now shows the brands' own product photos, 4 different brands, excluding the picks shown just below.
+  - Updates itself with the catalogue.
+  - **Owner action:** get the brands' consent for promotional use.
+- **Removed:** the 13 old files in `frontend/public/hero/`.
+- **Phones:** the hero photo now starts below the header in a 4:3 frame, so faces aren't covered.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| axe on `/ar` at 390 and 1440 | 0 violations |
+| Overflow at 390/768/1440 | none; no broken images |
+| `tsc`, `eslint`, `next build` | clean |
+| Hero image weight (390 px) | 86 KB (was 136 KB) |
+| Mobile LCP, production build, same throttling as Phase A (CPU ×4, 1.6 Mbps, 150 ms) | **≈ 5.0 s first visit / 1.8 s repeat** (was 1.6 / 1.5 s) |
+
+### Owner decision (2026-12-01): previous hero image restored
+- The hero is back to the previous image (`wardrobe-hero`) with its original layout, at the owner's request.
+- New smaller copies: 480 px (7 KB) and 640 px (11 KB) for phones, added to the srcset and preload.
+- The About section and the Featured banner keep the real photos.
+- **Residual risk (owner accepted):** the hero image is AI-generated from the Pinterest images and has no commercial licence. Replace it before launch.
+- **Measured** (production, 390 px, same throttling, 5 cold runs): LCP **2.4 / 2.5 / 2.7 / 2.8 / 2.9 s**. Variation follows server TTFB (443–1187 ms); the 7 KB hero no longer limits LCP.
+
+### PERF-06: home page speed after the catalogue grew (Fixed, 2026-12-01)
+
+**Diagnosis:**
+- The first reading (server 1.5 s, LCP ≈ 5 s) was taken while the machine was still busy with the production build.
+- Repeated steady-state readings put the server render at 230–590 ms.
+- Inside `/api/v1/home`, the 37 SQL queries take 98 ms in total (the slowest is 6 ms); the rest is building product cards in Python.
+- The page made **7 API calls** (6 in parallel, then a second round for each featured brand), all queued in the single API process.
+- On phones, the hero downloaded at 900 px wide.
+
+**Changes:**
+- `/api/v1/home` now also returns `stats` (products, brands, on-sale counts) and `featured_brand_details`. The page needs **2 calls instead of 7**: `/home` and `/categories`.
+- The old calls remain only as a fallback when an older API lacks the new fields. This was verified: new frontend against the old API gave a 200 with correct counts, instead of the 500 it gave before this guard.
+- The hero gains 480 and 640 px versions: **35 KB AVIF on a 390 px phone**, down from 88 KB.
+
+**Result** (production build, 390 px, CPU ×4, 1.6 Mbps / 150 ms, cache off, 5 cold runs):
+
+| | LCP |
+|---|---|
+| Before | ≈ 5.0 s, then 3.1–3.5 s in steady state |
+| After | **2.3 / 2.4 / 2.5 / 2.8 / 3.5 s** (median ≈ 2.5 s); the 3.5 s run had a server hiccup (TTFB 1.26 s). Page TTFB unthrottled 0.30–0.50 s. |
+
+**Remaining gap to Phase A (1.6 s):** mostly the extra connection to images.unsplash.com (≈ 0.5 s at 150 ms latency, even with `preconnect`).
+- Self-hosting the 3 photos removes it. This needs the owner's go-ahead to download them.
+
+**Tests:** new `test_home_carries_counts_and_featured_brands` checks the counts against `/products` and `/brands`. 264 tests in total.
+
+---
+
 ## 2026-11-30 · Gate 2: monetization tools (sponsored label, discount code, UTM, brand report, legal pages)
 
 ### 1. Scope

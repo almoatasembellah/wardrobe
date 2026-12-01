@@ -9,7 +9,8 @@ import { Eyebrow, PillLink, Reveal, SplitLines, SplitWords } from "@/components/
 import { MobileDock } from "@/components/site/MobileDock";
 import { SnapRow } from "@/components/site/SnapRow";
 import { ArrowRight, ArrowUpRight, Globe, LogoMark } from "@/components/site/Marks";
-import { api, imgSrc, type Category, type ProductCard } from "@/lib/api";
+import { api, imgSet, imgSrc, type Category, type ProductCard } from "@/lib/api";
+import { PHOTOS, photoSet, photoSrc } from "@/lib/editorialPhotos";
 import { localized } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/siteCopy";
@@ -22,6 +23,9 @@ function suggestionsFrom(products: ProductCard[], max = 4): string[] {
 
 /* eslint-disable @next/next/no-img-element -- hero picture */
 
+// The hero picture (original 1672 px) and its smaller copies for phones and tablets.
+const HERO_SRCSET = [480, 640, 900, 1200, 1672].map((w) => `/hero/wardrobe-hero-${w}.webp ${w}w`).join(", ");
+
 const countCategories = (list: Category[]): number =>
   list.reduce((n, c) => n + 1 + countCategories(c.children ?? []), 0);
 
@@ -30,19 +34,24 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   preload("/hero/wardrobe-hero-1672.webp", {
     as: "image",
     fetchPriority: "high",
-    imageSrcSet: "/hero/wardrobe-hero-900.webp 900w, /hero/wardrobe-hero-1200.webp 1200w, /hero/wardrobe-hero-1672.webp 1672w",
+    imageSrcSet: HERO_SRCSET,
     imageSizes: "100vw",
   });
   const c = site(locale);
   const num = locale === "ar" ? "ar-EG" : "en";
-  const [layout, categories, newest, brands, all, sale] = await Promise.all([
-    api.home(),
-    api.categories(),
-    api.products({ sort: "newest", page_size: "12" }),
-    api.brands({ sort: "products", page_size: "12" }),
-    api.products({ page_size: "1" }),
-    api.products({ page_size: "1", discounted: "true" }),
-  ]);
+  // Two calls: /home carries the sections, counts and featured brands. The older per-part calls
+  // only run if /home itself failed (so the page still shows what it can).
+  const [layout, categories] = await Promise.all([api.home(), api.categories()]);
+  // An older API (deployed before this frontend) has no stats/brand details: use the old calls.
+  const full = layout?.stats && layout.featured_brand_details ? layout : null;
+  const [newest, brands, all, sale] = full
+    ? [null, null, null, null]
+    : await Promise.all([
+        api.products({ sort: "newest", page_size: "12" }),
+        api.brands({ sort: "products", page_size: "12" }),
+        api.products({ page_size: "1" }),
+        api.products({ page_size: "1", discounted: "true" }),
+      ]);
   const roots = categories ?? [];
   // New arrivals: products pinned in Admin → Product order first, then the newest.
   const recent = layout?.new_arrivals.length ? { items: layout.new_arrivals } : newest;
@@ -61,10 +70,31 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   const brandList = brands?.items ?? [];
   // Staff-picked brands first (Admin → Home page), else the brands with the most products.
   const brandSlugs = layout?.featured_brands.length ? layout.featured_brands : brandList.slice(0, 4).map((b) => b.slug);
-  const featured = (await Promise.all(brandSlugs.map((slug) => api.brand(slug)))).filter((b): b is NonNullable<typeof b> => b !== null);
+  const featured = full
+    ? full.featured_brand_details!
+    : (await Promise.all(brandSlugs.map((slug) => api.brand(slug)))).filter((b): b is NonNullable<typeof b> => b !== null);
   const picks = layout?.featured_products ?? [];
+  // Banner behind "Featured products": brands' own photos of OTHER products (the picks are shown
+  // right below), one per brand where possible; falls back to the picks.
+  const bannerPhotos = (() => {
+    const shown = new Set(picks.map((p) => p.id));
+    const pool = [...(layout?.new_arrivals ?? []), ...(layout?.on_sale ?? []), ...picks].filter((p) => p.image_url);
+    const out: ProductCard[] = [];
+    const brandsUsed = new Set<string>();
+    for (const pass of [true, false]) {
+      for (const p of pool) {
+        if (out.length === 4) break;
+        if (out.some((o) => o.id === p.id) || (pass && (shown.has(p.id) || brandsUsed.has(p.brand.id)))) continue;
+        out.push(p);
+        brandsUsed.add(p.brand.id);
+      }
+    }
+    return out;
+  })();
   const order = layout?.sections ?? ["new_arrivals", "featured_products", "on_sale", "about", "band", "featured_brands", "categories", "stats"];
-  const stats = [all?.total ?? 0, brands?.total ?? 0, countCategories(roots), sale?.total ?? 0];
+  const stats = full?.stats
+    ? [full.stats.products, full.stats.brands, countCategories(roots), full.stats.on_sale]
+    : [all?.total ?? 0, brands?.total ?? 0, countCategories(roots), sale?.total ?? 0];
 
   // Every section below the hero; Admin → Home page decides which show and in what order.
   const sections: Record<string, ReactNode> = {
@@ -100,14 +130,20 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <div className="shell py-20 lg:py-28">
           <Reveal y={32}>
             <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#e7ddd2]">
-              <img
-                src="/hero/featured-group-1672.webp"
-                srcSet="/hero/featured-group-900.webp 900w, /hero/featured-group-1672.webp 1672w"
-                sizes="(min-width: 1280px) 1200px, 100vw"
-                alt=""
-                loading="lazy"
-                className="hero-photo absolute inset-0 -z-10 size-full object-cover object-[50%_30%]"
-              />
+              {/* The picks' own photos, as the brands shot them (2 on phones, 4 on wider screens). */}
+              <div aria-hidden className="absolute inset-0 -z-10 grid grid-cols-2 sm:grid-cols-4">
+                {bannerPhotos.map((p, i) => (
+                  <img
+                    key={p.id}
+                    src={imgSrc(p.image_url, 600)!}
+                    srcSet={imgSet(p.image_url, [400, 600, 900])}
+                    sizes="(min-width: 640px) 25vw, 50vw"
+                    alt=""
+                    loading="lazy"
+                    className={`hero-photo size-full object-cover object-[50%_20%] ${i >= 2 ? "max-sm:hidden" : ""}`}
+                  />
+                ))}
+              </div>
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1b140e]/90 via-[#1b140e]/45 to-transparent sm:from-[#1b140e]/75 sm:via-[#1b140e]/20" />
               <div className="flex min-h-[18rem] flex-col justify-end gap-4 p-6 text-white sm:min-h-[24rem] sm:p-10 lg:min-h-[28rem]">
                 <Eyebrow light>{c.picks.eyebrow}</Eyebrow>
@@ -175,16 +211,16 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             <div className="relative mb-14 sm:mb-0">
             <div className="aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#e7ddd2] sm:aspect-[5/4] lg:aspect-[4/5]">
               <img
-                src="/hero/about-standing-1672.webp"
-                srcSet="/hero/about-standing-900.webp 900w, /hero/about-standing-1672.webp 1672w"
+                src={photoSrc(PHOTOS.aboutMain, 900)}
+                srcSet={photoSet(PHOTOS.aboutMain, [600, 900, 1200, 1600])}
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 alt={c.about.photoAlt}
                 loading="lazy"
-                className="hs-zoom size-full object-cover object-[48%_center]"
+                className="hs-zoom size-full object-cover object-[50%_40%]"
               />
             </div>
             <div className="absolute -bottom-12 end-0 w-[52%] overflow-hidden rounded-[1.5rem] border-[6px] border-[#f1e9df] bg-[#e7ddd2] sm:-bottom-20 shadow-[0_30px_60px_-30px_rgb(40_25_10/0.45)] sm:w-[44%]">
-              <img src="/hero/about-sitting-1672.webp" srcSet="/hero/about-sitting-600.webp 600w, /hero/about-sitting-1672.webp 1672w" sizes="(min-width: 640px) 20vw, 52vw" alt="" loading="lazy" className="aspect-[4/3] size-full object-cover object-[40%_30%]" />
+              <img src={photoSrc(PHOTOS.aboutInset, 600)} srcSet={photoSet(PHOTOS.aboutInset, [400, 600, 900])} sizes="(min-width: 640px) 20vw, 52vw" alt="" loading="lazy" className="aspect-[4/3] size-full object-cover object-[50%_22%]" />
             </div>
             </div>
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-white/85 px-3 py-2.5 text-sm leading-snug text-[rgb(17_17_17/0.75)] shadow-sm backdrop-blur sm:absolute sm:bottom-4 sm:start-4 sm:mt-0 sm:max-w-[44%]">
@@ -372,7 +408,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <div data-parallax="0.25" className="relative aspect-[1672/941] w-full overflow-hidden pt-16 lg:absolute lg:inset-0 lg:aspect-auto lg:pt-0">
           <img
             src="/hero/wardrobe-hero-1672.webp"
-            srcSet="/hero/wardrobe-hero-900.webp 900w, /hero/wardrobe-hero-1200.webp 1200w, /hero/wardrobe-hero-1672.webp 1672w"
+            srcSet={HERO_SRCSET}
             sizes="100vw"
             alt={c.hero.headline}
             fetchPriority="high"

@@ -6,6 +6,7 @@ import { site } from "@/lib/siteCopy";
 import { SplitLines } from "./Kit";
 import { LogoMark } from "./Marks";
 import { RequestButton } from "./RequestModal";
+import { PHOTO_CREDITS } from "@/lib/editorialPhotos";
 
 function FLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -95,6 +96,18 @@ export function Footer({ locale }: { locale: Locale }) {
           </p>
         </div>
       </div>
+      <p className="relative z-10 mx-auto max-w-6xl px-4 pb-4 text-center text-[11px] text-white/60" dir="ltr">
+        Photos:{" "}
+        {PHOTO_CREDITS.map((p, i) => (
+          <span key={p.id}>
+            {i > 0 && ", "}
+            <a href={p.page} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-white hover:underline">
+              {p.by}
+            </a>
+          </span>
+        ))}{" "}
+        on Unsplash
+      </p>
       <p
         aria-hidden
         className="pointer-events-none absolute inset-x-0 -bottom-6 z-0 select-none text-center text-[clamp(4rem,16vw,13rem)] font-bold leading-none text-white/5 max-sm:-bottom-2"

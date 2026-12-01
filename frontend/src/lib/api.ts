@@ -195,6 +195,9 @@ export interface HomeLayout {
   featured_brands: string[];
   /** Featured brands whose placement is paid for (labelled "Sponsored"). */
   sponsored_brands?: string[];
+  /** The featured brands' cards (staff picks, else the brands with most products). */
+  featured_brand_details?: BrandDetail[];
+  stats?: { products: number; brands: number; on_sale: number };
 }
 
 export const api = {
