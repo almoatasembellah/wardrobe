@@ -9,6 +9,7 @@ import { Motion } from "@/components/site/Motion";
 import { RequestModal } from "@/components/site/RequestModal";
 import { SiteMain } from "@/components/site/SiteMain";
 import { dir, isLocale, locales, t } from "@/lib/i18n";
+import { SITE_URL, shareMeta } from "@/lib/seo";
 import { site } from "@/lib/siteCopy";
 
 import "../globals.css";
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: "Wardrobe", template: "%s · Wardrobe" },
     description: t(locale).tagline,
     alternates: { languages: { ar: "/ar", en: "/en" } },
-    openGraph: { title: "Wardrobe", description: t(locale).tagline, type: "website" },
+    metadataBase: new URL(SITE_URL),
+    ...shareMeta({ locale }),
   };
 }
 

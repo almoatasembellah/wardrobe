@@ -8,9 +8,12 @@ import { ProductGrid } from "@/components/ProductCard";
 import { api, type Category } from "@/lib/api";
 import { localized } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { shareMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/products">): Promise<Metadata> {
-  return { title: t((await params).locale as Locale).nav.products };
+  const locale = (await params).locale as Locale;
+  const title = t(locale).nav.products;
+  return { title, ...shareMeta({ locale, path: "/products", title }) };
 }
 
 type SP = Record<string, string | string[] | undefined>;

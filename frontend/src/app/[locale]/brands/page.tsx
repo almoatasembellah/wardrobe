@@ -5,11 +5,14 @@ import { ArrowIcon } from "@/components/Icons";
 import { api, imgSrc } from "@/lib/api";
 import { localized } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { shareMeta } from "@/lib/seo";
 
 /* eslint-disable @next/next/no-img-element -- brand logos */
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/brands">): Promise<Metadata> {
-  return { title: t((await params).locale as Locale).nav.brands };
+  const locale = (await params).locale as Locale;
+  const title = t(locale).nav.brands;
+  return { title, ...shareMeta({ locale, path: "/brands", title }) };
 }
 
 export default async function BrandsPage({ params }: PageProps<"/[locale]/brands">) {

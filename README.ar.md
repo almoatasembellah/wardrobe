@@ -142,6 +142,20 @@
 - **السجلات:** `journalctl -u wardrobe-api -f` و`journalctl -u wardrobe-web -f`.
 - **الاسترجاع:** `deploy/backup/restore.sh <ملف .dump> <رابط داتابيز فاضية> [ملف الصور]`. السكريبت بيرفض يكتب على داتابيز فيها جداول.
 
+### صورة المشاركة (Link preview على WhatsApp وFacebook وLinkedIn)
+
+لما حد يبعت لينك الموقع، بيظهر كارت فيه صورة دولاب واسمه والجملة التعريفية، مش كارت فاضي.
+
+- **الصورة:** `frontend/public/og/wardrobe-share.jpg` (مقاس **1200×630** JPEG، لازم أقل من **300 KB** عشان WhatsApp مايتجاهلهاش). اسم البراند والصورة الأساسية في نص الصورة، عشان WhatsApp ساعات بيقص مربع صغير من النص.
+- **الـ tags** (`og:*` و`twitter:*`) بتتعمل على السيرفر من `frontend/src/lib/seo.ts`، وكل صفحة عامة بتنادي `shareMeta(...)`. صفحة المنتج بتستخدم أول صورة للمنتج نفسه، وباقي الصفحات بتستخدم الكارت الثابت.
+- **لينك الصورة لازم يكون كامل بـ https**، وده بييجي من `DOLABA_SITE_URL` في `.env`. لازم تكون موجودة وقت الـ build (و`deploy/update.sh` بيقراها لوحده).
+- **الأيقونات:** `frontend/src/app/favicon.ico` و`icon.svg` و`icon1.png` (32×32) و`apple-icon.png` (180×180 لآيفون). Next.js بيضيفهم للصفحة لوحده.
+
+**تغيير الصورة:** اعمل صورة جديدة بنفس المقاس، وحطها مكان `wardrobe-share.jpg` بنفس الاسم، وبعدها اعمل build/update. اللينك فيه `?v=<وقت تعديل الملف>`، فـ WhatsApp هيجيب الصورة الجديدة لوحده.
+
+**التأكد بعد النشر:**
+`curl -A "WhatsApp/2.23.20.0 A" https://دومينك/ar | grep og:` لازم يطلع الـ tags، ولينك `og:image` لازم يرد `200` و`image/jpeg`. وللـ Facebook: [Sharing Debugger](https://developers.facebook.com/tools/debug/).
+
 ### الحماية اللي في ملفات النشر
 
 - **مستخدم الداتابيز:** الموقع بيشتغل بـ `wardrobe_app`. لو حد لقى ثغرة SQL، مش هيقدر يمسح جداول أو يعمل مستخدمين. ولو `.env` فيه superuser، الـ API بيرفض يشتغل في production.

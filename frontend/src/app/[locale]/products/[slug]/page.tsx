@@ -7,16 +7,25 @@ import { PriceTag } from "@/components/PriceTag";
 import { ProductGrid } from "@/components/ProductCard";
 import { BuyBox } from "@/components/site/BuyBox";
 import { DiscountCode } from "@/components/site/DiscountCode";
-import { api, outboundUrl } from "@/lib/api";
+import { api, imgSrc, outboundUrl } from "@/lib/api";
 import { localized } from "@/lib/format";
 import { t, type Locale } from "@/lib/i18n";
+import { shareMeta } from "@/lib/seo";
 
 type Props = PageProps<"/[locale]/products/[slug]">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale: raw, slug } = await params;
+  const locale = raw as Locale;
   const p = await api.product(slug);
-  return p ? { title: `${p.name} — ${p.brand.name}`, description: p.description ?? undefined } : {};
+  if (!p) return {};
+  const title = `${p.name} — ${localized(locale, p.brand.name, p.brand.name_ar)}`;
+  const description = p.description ?? undefined;
+  return {
+    title,
+    description,
+    ...shareMeta({ locale, path: `/products/${p.slug}`, title, description, image: imgSrc(p.images[0], 1200), imageAlt: p.name }),
+  };
 }
 
 export default async function ProductPage({ params }: Props) {

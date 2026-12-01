@@ -1,11 +1,12 @@
 import { BrandSignupForm } from "@/components/site/BrandSignupForm";
 import type { Locale } from "@/lib/i18n";
 import { forBrands } from "@/lib/legalCopy";
+import { shareMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/for-brands">) {
   const { locale } = await params;
   const c = forBrands(locale as Locale);
-  return { title: c.title, description: c.intro };
+  return { title: c.title, description: c.intro, ...shareMeta({ locale: locale as Locale, path: "/for-brands", title: c.title, description: c.intro }) };
 }
 
 function List({ title, items, numbered = false }: { title: string; items: string[]; numbered?: boolean }) {

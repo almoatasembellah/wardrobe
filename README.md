@@ -141,6 +141,16 @@ It needs a **VPS** (for example Hostinger VPS, DigitalOcean or Contabo) running 
 - **Logs:** `journalctl -u wardrobe-api -f` and `journalctl -u wardrobe-web -f`.
 - **Restore:** `deploy/backup/restore.sh <.dump file> <empty database URL> [images file]`. The script refuses to write over a database that has tables.
 
+### Share image (link previews on WhatsApp, Facebook, LinkedIn)
+
+- **Image:** `frontend/public/og/wardrobe-share.jpg`, a **1200×630** JPEG under **300 KB** (WhatsApp skips bigger ones). The name and key visual sit in the centre, because WhatsApp sometimes shows a small square crop.
+- **Tags** (`og:*`, `twitter:*`) are rendered on the server by `frontend/src/lib/seo.ts`; every public page calls `shareMeta(...)`. Product pages use the product's own first photo, and every other page uses the branded card.
+- **Absolute https URLs** come from `DOLABA_SITE_URL` in `.env`. It must be set at build time (`deploy/update.sh` loads it).
+- **Icons:** `frontend/src/app/favicon.ico`, `icon.svg`, `icon1.png` (32×32) and `apple-icon.png` (180×180). Next.js adds the tags itself.
+
+**To replace the image:** save a new 1200×630 JPEG over `wardrobe-share.jpg` and rebuild. The URL carries `?v=<file mtime>`, so WhatsApp fetches the new one.
+**Check after deploy:** `curl -A "WhatsApp/2.23.20.0 A" https://your-domain/ar | grep og:`, and the `og:image` URL must answer `200 image/jpeg`.
+
 ### Protections in the deploy files
 
 - **Database user:** the site runs as `wardrobe_app`. If someone finds an SQL flaw, they can't drop tables or create users. And if `.env` has a superuser, the API refuses to start in production.
